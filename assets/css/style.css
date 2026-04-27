@@ -50,8 +50,8 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 .btn:active { transform: scale(.97); }
-.btn-primary { background: linear-gradient(135deg, #12c3ff, #0a49e0 70%); color: #fff; box-shadow: 0 10px 24px -10px rgba(10, 73, 224, .85); }
-.btn-primary:hover { background: linear-gradient(135deg, #00b2f2, #0836bd 70%); }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: none; }
+.btn-primary:hover { background: var(--brand-600); }
 .btn-primary:disabled { background: #b4c8ef; box-shadow: none; cursor: not-allowed; }
 .btn-brand { background: var(--brand); color: #fff; }
 .btn-brand:hover { background: var(--brand-600); }
@@ -644,9 +644,9 @@ body.v3-open { overflow: hidden; }
 .site-header.on-hero .lang-btn { background: #fff; border-color: var(--line); color: var(--ink); }
 .nav-links a:hover { color: var(--brand); }
 .site-footer { background: #041537; }
-.stepper div.now { background: linear-gradient(135deg, #12c3ff, #0a49e0 70%); }
-.seat.sel { background: linear-gradient(160deg, #19b8ff, #0a49e0); border-color: #0a49e0; }
-.legend i.sel { background: linear-gradient(160deg, #19b8ff, #0a49e0); }
+.stepper div.now { background: var(--brand); }
+.seat.sel { background: var(--brand); border-color: var(--brand); }
+.legend i.sel { background: var(--brand); }
 @media (max-width: 640px) { .logo img { height: 32px; } }
 @media (max-width: 380px) { .logo img { height: 27px; } }
 .nav-links a, .header-actions > * { white-space: nowrap; }

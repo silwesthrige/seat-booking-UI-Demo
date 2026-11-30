@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yaathra.lk - Book Bus Seats Online in Sri Lanka</title>
+  <meta name="description" content="Book express and luxury bus seats across Sri Lanka in under a minute. Pick your seat, pay online and get your e-ticket by SMS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header on-hero" id="header">
+  <div class="container header-inner">
+    <a href="#home" class="logo" data-go="home">
+      <span class="logo-mark"><svg class="icon"><use href="#i-bus"/></svg></span>
+      Yaathra<span>.lk</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#routes" data-scroll="routes" data-i18n="nav.routes">Popular Routes</a>
+      <a href="#how" data-scroll="how" data-i18n="nav.how">How it Works</a>
+      <a href="#why" data-scroll="why" data-i18n="nav.why">Why Yaathra</a>
+      <a href="#operators" data-scroll="operators" data-i18n="nav.ops">For Operators</a>
+    </nav>
+    <div class="header-actions">
+      <span class="hotline"><svg class="icon"><use href="#i-phone"/></svg> 011 2 456 789</span>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Change language"><svg class="icon"><use href="#i-globe"/></svg><span id="langBtnText">සිංහල</span></button>
+      <button class="btn btn-ghost btn-sm" id="manageBtn"><svg class="icon"><use href="#i-ticket"/></svg> <span data-i18n="hdr.booking">My Booking</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main class="view active" id="view-home">
+  <section class="hero">
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide on" style="background-image:url('assets/img/hero-coach.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('assets/img/hero-tea-road.jpg')"></div>
+    </div>
+    <div class="hero-dots" id="heroDots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+    <div class="container">
+      <span class="hero-badge fade-up"><span class="dot"></span> <span data-i18n="hero.badge">Luxury A/C coaches · 1,200+ trips today</span></span>
+      <h1 class="fade-up d1" data-i18n-html="hero.h1">Ride in comfort through <em>paradise</em>.</h1>
+      <p class="lead fade-up d2" data-i18n="hero.lead">Misty hills, tea estates and golden beaches. Pick your luxury coach, choose your window seat and get your e-ticket by SMS in under a minute.</p>
+      <button type="button" class="lang-hint fade-up d2" id="langHint">සිංහලෙන් බලන්න →</button>
+
+      <form class="search-card fade-up d3" id="searchForm" autocomplete="off" novalidate>
+        <div class="field" data-combo="from">
+          <label><svg class="icon"><use href="#i-pin"/></svg> <span data-i18n="search.from">From</span></label>
+          <input id="fromInput" placeholder="Leaving from" data-i18n-ph="search.fromPh">
+          <div class="suggest"></div>
+        </div>
+        <button type="button" class="swap-btn" id="swapBtn" aria-label="Swap cities"><svg class="icon"><use href="#i-swap"/></svg></button>
+        <div class="field" data-combo="to">
+          <label><svg class="icon"><use href="#i-flag"/></svg> <span data-i18n="search.to">To</span></label>
+          <input id="toInput" placeholder="Going to" data-i18n-ph="search.toPh">
+          <div class="suggest"></div>
+        </div>
+        <div class="field field-date">
+          <label><svg class="icon"><use href="#i-cal"/></svg> <span data-i18n="search.date">Travel date</span></label>
+          <input type="date" id="dateInput">
+          <div class="date-chips">
+            <button type="button" class="chip" data-day="0" data-i18n="chip.today">Today</button>
+            <button type="button" class="chip" data-day="1" data-i18n="chip.tomorrow">Tomorrow</button>
+            <button type="button" class="chip" data-day="5" data-i18n="chip.weekend">Weekend</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit"><svg class="icon"><use href="#i-search"/></svg> <span data-i18n="search.btn">Find Buses</span></button>
+      </form>
+
+      <div class="quick-routes fade-up d3">
+        <span data-i18n="search.trending">Trending:</span>
+        <button type="button" data-route="Colombo|Kandy" class="rlabel"></button>
+        <button type="button" data-route="Colombo|Jaffna" class="rlabel"></button>
+        <button type="button" data-route="Colombo|Trincomalee" class="rlabel"></button>
+        <button type="button" data-route="Colombo|Badulla" class="rlabel"></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container trust">
+    <div class="trust-grid">
+      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-seat"/></svg></div><div><b data-i18n="trust.1t">Choose your seat</b><small data-i18n="trust.1s">Live seat map for every bus</small></div></div>
+      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-msg"/></svg></div><div><b data-i18n="trust.2t">SMS e-ticket</b><small data-i18n="trust.2s">No printing needed</small></div></div>
+      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-shield"/></svg></div><div><b data-i18n="trust.3t">Secure payments</b><small data-i18n="trust.3s">Cards, eZ Cash, mCash</small></div></div>
+      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-heart"/></svg></div><div><b data-i18n="trust.4t">Ladies seat info</b><small data-i18n="trust.4s">See who's seated next to you</small></div></div>
+    </div>
+  </div>
+
+  <section class="section" id="routes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="routes.eyebrow">Popular routes</span>
+          <h2 data-i18n="routes.h2">Where Sri Lanka is travelling</h2>
+        </div>
+        <p data-i18n="routes.p">Hand-picked daily routes with the most departures. Tap any route to see today's buses and available seats.</p>
+      </div>
+      <div class="routes-grid" id="routesGrid"></div>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
+          <h2 data-i18n="how.h2">Booked in four easy steps</h2>
+        </div>
+        <p data-i18n="how.p">Most travellers finish a booking in under 60 seconds. Here's how.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-search"/></svg></div><h4 data-i18n="how.1t">Search your route</h4><p data-i18n="how.1p">Enter where you're going and when. We show every bus with live prices.</p></div>
+        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-seat"/></svg></div><h4 data-i18n="how.2t">Pick your seat</h4><p data-i18n="how.2p">Window or aisle, front or back - choose on a real seat map.</p></div>
+        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-card"/></svg></div><h4 data-i18n="how.3t">Pay securely</h4><p data-i18n="how.3p">Use your card or mobile wallet. Payment is protected end to end.</p></div>
+        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-ticket"/></svg></div><h4 data-i18n="how.4t">Board with SMS</h4><p data-i18n="how.4p">Show the SMS or QR code to the conductor and take your seat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container split">
+      <div class="split-media">
+        <img src="assets/img/hill-road.jpg" alt="Winding hill country road through green tea estates and a waterfall in Sri Lanka" loading="lazy">
+        <div class="float-card a"><div class="float-ico"><svg class="icon"><use href="#i-check"/></svg></div><div><b data-i18n="why.fa">Seat 14 confirmed</b><small data-i18n="why.fas">Colombo → Kandy · 6:30 AM</small></div></div>
+        <div class="float-card b"><div class="float-ico" style="background:var(--accent-50);color:var(--accent)"><svg class="icon"><use href="#i-star"/></svg></div><div><b>4.8 / 5</b><small data-i18n="why.fbs">from 38,000+ travellers</small></div></div>
+      </div>
+      <div>
+        <span class="eyebrow" data-i18n="why.eyebrow">Why Yaathra</span>
+        <h2 class="why-h2" data-i18n="why.h2">Travel the island without the queue</h2>
+        <div class="features">
+          <div class="feature"><div class="trust-ico"><svg class="icon"><use href="#i-bus"/></svg></div><div><h4 data-i18n="why.1t">Every type of bus</h4><p data-i18n="why.1p">Normal, semi-luxury, A/C luxury and super luxury coaches from trusted operators.</p></div></div>
+          <div class="feature"><div class="trust-ico" style="background:var(--accent-50);color:var(--accent)"><svg class="icon"><use href="#i-refund"/></svg></div><div><h4 data-i18n="why.2t">Easy cancellation</h4><p data-i18n="why.2p">Cancel up to 6 hours before departure and get your refund in 3 working days.</p></div></div>
+          <div class="feature"><div class="trust-ico" style="background:#eef0ff;color:#5865f2"><svg class="icon"><use href="#i-clock"/></svg></div><div><h4 data-i18n="why.3t">Night &amp; early buses</h4><p data-i18n="why.3p">Overnight coaches to Jaffna, Trinco and Batticaloa, with boarding points you choose.</p></div></div>
+          <div class="feature"><div class="trust-ico" style="background:var(--ladies-50);color:var(--ladies)"><svg class="icon"><use href="#i-phone"/></svg></div><div><h4 data-i18n="why.4t">24/7 local support</h4><p data-i18n="why.4p">Real people who speak Sinhala, Tamil and English, ready on call and WhatsApp.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="operators">
+    <div class="container">
+      <div class="banner">
+        <img src="assets/img/tea-fields.jpg" alt="Fresh green tea fields in the Sri Lankan hill country" loading="lazy">
+        <span class="eyebrow" style="color:#ffb15c" data-i18n="ops.eyebrow">For bus owners</span>
+        <h2 data-i18n="ops.h2">Fill every seat, every trip.</h2>
+        <p data-i18n="ops.p">List your buses on Yaathra and sell seats online 24/7. Manage trips, conductors and daily collections from one simple dashboard.</p>
+        <div class="banner-actions">
+          <button class="btn btn-primary" data-toast="Thanks! Our partner team will call you within 1 working day." data-i18n-toast="toast.partner"><span data-i18n="ops.btn1">Become a Partner</span></button>
+          <button class="btn btn-ghost" data-toast="Operator dashboard is not part of this demo." data-i18n-toast="toast.dash"><span data-i18n="ops.btn2">See Operator Dashboard</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="rev.eyebrow">Traveller stories</span>
+          <h2 data-i18n="rev.h2">Loved by daily commuters</h2>
+        </div>
+      </div>
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p data-i18n="rev.1">"Booked a window seat to Badulla for my mother in two minutes. The SMS ticket worked perfectly with the conductor."</p><div class="reviewer"><div class="avatar">KP</div><div><b data-i18n="rev.1n">Kasun P.</b><small data-i18n="rev.1c">Maharagama</small></div></div></div>
+        <div class="review"><div class="stars">★★★★★</div><p data-i18n="rev.2">"Seeing the ladies seats on the map is such a good idea. I always pick a seat next to another woman on night buses."</p><div class="reviewer"><div class="avatar" style="background:var(--ladies)">TN</div><div><b data-i18n="rev.2n">Tharushi N.</b><small data-i18n="rev.2c">Kandy</small></div></div></div>
+        <div class="review"><div class="stars">★★★★☆</div><p data-i18n="rev.3">"I travel Colombo to Jaffna every month. No more calling three numbers to find a seat - everything is in one place."</p><div class="reviewer"><div class="avatar" style="background:var(--accent)">AR</div><div><b data-i18n="rev.3n">Arun R.</b><small data-i18n="rev.3c">Jaffna</small></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= RESULTS ================= -->
+<main class="view" id="view-results">
+  <div class="journey-bar">
+    <div class="container">
+      <div>
+        <div class="journey-route" id="resRoute"></div>
+        <div class="journey-meta" id="resMeta"></div>
+      </div>
+      <div class="day-nav" id="dayNav"></div>
+    </div>
+  </div>
+  <div class="container booking-wrap">
+    <div class="stepper" data-step="1"></div>
+    <div class="results-layout">
+      <aside class="panel filters" id="filters">
+        <div class="filter-group">
+          <h4 data-i18n="f.type">Bus type</h4>
+          <div id="typeFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h4 data-i18n="f.time">Departure time</h4>
+          <div class="time-grid" id="timeFilters">
+            <button class="time-btn" data-slot="0"><span>🌅</span><b data-i18n="f.early">Early</b><small>00 - 06</small></button>
+            <button class="time-btn" data-slot="1"><span>☀️</span><b data-i18n="f.morning">Morning</b><small>06 - 12</small></button>
+            <button class="time-btn" data-slot="2"><span>🌤️</span><b data-i18n="f.afternoon">Afternoon</b><small>12 - 18</small></button>
+            <button class="time-btn" data-slot="3"><span>🌙</span><b data-i18n="f.night">Night</b><small>18 - 24</small></button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4 data-i18n="f.amen">Amenities</h4>
+          <label class="check"><input type="checkbox" data-amen="wifi"> <span data-i18n="f.wifi">Free Wi-Fi</span></label>
+          <label class="check"><input type="checkbox" data-amen="usb"> <span data-i18n="f.usb">USB charging</span></label>
+          <label class="check"><input type="checkbox" data-amen="recline"> <span data-i18n="f.recline">Reclining seats</span></label>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" id="clearFilters" style="margin-top:1.2rem" data-i18n="f.clear">Clear all filters</button>
+      </aside>
+      <section>
+        <div class="results-top">
+          <div><b id="resCount"></b> <button class="btn btn-ghost btn-sm filter-toggle" id="filterToggle"><svg class="icon"><use href="#i-filter"/></svg> <span data-i18n="f.toggle">Filters</span></button></div>
+          <div class="sort-tabs" id="sortTabs">
+            <button data-sort="dep" class="on" data-i18n="sort.dep">Earliest</button>
+            <button data-sort="price" data-i18n="sort.price">Cheapest</button>
+            <button data-sort="dur" data-i18n="sort.dur">Fastest</button>
+            <button data-sort="rating" data-i18n="sort.rating">Top rated</button>
+          </div>
+        </div>
+        <div id="busList"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ================= SEATS ================= -->
+<main class="view" id="view-seats">
+  <div class="journey-bar">
+    <div class="container">
+      <div>
+        <div class="journey-route" data-fill="route"></div>
+        <div class="journey-meta" data-fill="meta"></div>
+      </div>
+      <button class="btn btn-white btn-sm" data-back="results"><svg class="icon"><use href="#i-left"/></svg> <span data-i18n="seat.changeBus">Change bus</span></button>
+    </div>
+  </div>
+  <div class="container booking-wrap">
+    <div class="stepper" data-step="2"></div>
+    <div class="seat-layout">
+      <section class="panel">
+        <div class="bus-head">
+          <div class="op" id="seatOp"></div>
+          <div class="legend">
+            <span><i></i> <em data-i18n="lg.avail">Available</em></span>
+            <span><i class="sel"></i> <em data-i18n="lg.sel">Selected</em></span>
+            <span><i class="bk"></i> <em data-i18n="lg.booked">Booked</em></span>
+            <span><i class="lad"></i> <em data-i18n="lg.lady">Booked by lady</em></span>
+          </div>
+        </div>
+        <div class="deck-wrap"><div class="deck" id="deck"></div></div>
+        <p class="seat-hint" data-i18n="seat.hint">Tap a seat to select it. You can book up to 6 seats in one booking.</p>
+      </section>
+      <aside class="panel summary">
+        <h3 data-i18n="sum.trip">Your trip</h3>
+        <div class="sum-trip" data-fill="trip"></div>
+        <div class="input" style="margin-bottom:.8rem">
+          <label for="boardSel" data-i18n="sum.board">Boarding point</label>
+          <select id="boardSel"></select>
+        </div>
+        <div class="input" style="margin-bottom:1rem">
+          <label for="dropSel" data-i18n="sum.drop">Drop-off point</label>
+          <select id="dropSel"></select>
+        </div>
+        <div class="sum-row"><span data-i18n="sum.seats">Seats</span><div class="seat-tags" id="seatTags"><b>-</b></div></div>
+        <div class="sum-row"><span data-i18n="sum.fare">Fare</span><b data-fill="fare">LKR 0</b></div>
+        <div class="sum-row"><span data-i18n="sum.fee">Booking fee</span><b data-fill="fee">LKR 0</b></div>
+        <div class="sum-total"><span data-i18n="sum.total">Total</span><b data-fill="total">LKR 0</b></div>
+        <button class="btn btn-primary btn-block desk" style="margin-top:1.2rem" data-next="details" disabled><span data-i18n="btn.continue">Continue</span> <svg class="icon"><use href="#i-right"/></svg></button>
+      </aside>
+    </div>
+  </div>
+  <div class="mobile-bar"><div><small data-fill="seatcount">No seats selected</small><b data-fill="total">LKR 0</b></div><button class="btn btn-primary" data-next="details" disabled><span data-i18n="btn.continue">Continue</span></button></div>
+</main>
+
+<!-- ================= DETAILS ================= -->
+<main class="view" id="view-details">
+  <div class="journey-bar">
+    <div class="container">
+      <div>
+        <div class="journey-route" data-fill="route"></div>
+        <div class="journey-meta" data-fill="meta"></div>
+      </div>
+      <button class="btn btn-white btn-sm" data-back="seats"><svg class="icon"><use href="#i-left"/></svg> <span data-i18n="det.changeSeats">Change seats</span></button>
+    </div>
+  </div>
+  <div class="container booking-wrap">
+    <div class="stepper" data-step="3"></div>
+    <div class="seat-layout">
+      <form class="panel" id="detailsForm" novalidate>
+        <h3 class="section-title"><svg class="icon"><use href="#i-user"/></svg> <span data-i18n="det.pax">Passenger details</span></h3>
+        <div id="paxList"></div>
+        <h3 class="section-title" style="margin-top:1.6rem"><svg class="icon"><use href="#i-phone"/></svg> <span data-i18n="det.contact">Contact details</span></h3>
+        <div class="form-grid">
+          <div class="input" id="f-mobile">
+            <label for="mobile" data-i18n="det.mobile">Mobile number *</label>
+            <div class="prefix"><span>+94</span><input id="mobile" inputmode="numeric" maxlength="10" placeholder="77 123 4567"></div>
+            <span class="msg" data-i18n="det.mobileErr">Enter a valid mobile number (e.g. 77 123 4567)</span>
+          </div>
+          <div class="input" id="f-email">
+            <label for="email" data-i18n="det.email">Email (optional)</label>
+            <input id="email" type="email" placeholder="you@example.com">
+            <span class="msg" data-i18n="det.emailErr">Enter a valid email address</span>
+          </div>
+          <div class="input full" id="f-nic">
+            <label for="nic" data-i18n="det.nic">NIC / Passport (optional)</label>
+            <input id="nic" placeholder="e.g. 199912345678 or 991234567V" data-i18n-ph="det.nicPh">
+            <span class="msg" data-i18n="det.nicErr">NIC should be 12 digits or 9 digits followed by V/X</span>
+          </div>
+        </div>
+        <div class="note"><svg class="icon"><use href="#i-msg"/></svg> <span data-i18n="det.note">Your e-ticket will be sent to this mobile number by SMS. Show it to the conductor when boarding.</span></div>
+        <button class="btn btn-primary btn-block" style="margin-top:1.4rem" type="submit"><span data-i18n="det.submit">Continue to payment</span> <svg class="icon"><use href="#i-right"/></svg></button>
+      </form>
+      <aside class="panel summary" data-fill="summary"></aside>
+    </div>
+  </div>
+</main>
+
+<!-- ================= PAYMENT ================= -->
+<main class="view" id="view-pay">
+  <div class="journey-bar">
+    <div class="container">
+      <div>
+        <div class="journey-route" data-fill="route"></div>
+        <div class="journey-meta" data-fill="meta"></div>
+      </div>
+      <button class="btn btn-white btn-sm" data-back="details"><svg class="icon"><use href="#i-left"/></svg> <span data-i18n="pay.edit">Edit details</span></button>
+    </div>
+  </div>
+  <div class="container booking-wrap">
+    <div class="stepper" data-step="4"></div>
+    <div class="seat-layout">
+      <section class="panel">
+        <h3 class="section-title"><svg class="icon"><use href="#i-card"/></svg> <span data-i18n="pay.choose">Choose payment method</span></h3>
+        <div class="pay-methods" id="payMethods">
+          <button class="pay-opt on" data-pay="card"><span class="pi"><svg class="icon"><use href="#i-card"/></svg></span><b data-i18n="pay.card">Debit / Credit card</b><small>Visa, Mastercard, Amex</small></button>
+          <button class="pay-opt" data-pay="wallet"><span class="pi"><svg class="icon"><use href="#i-phone"/></svg></span><b data-i18n="pay.wallet">Mobile wallet</b><small>eZ Cash, mCash, Genie</small></button>
+          <button class="pay-opt" data-pay="bank"><span class="pi"><svg class="icon"><use href="#i-bank"/></svg></span><b data-i18n="pay.bank">Online banking</b><small data-i18n="pay.bankSub">All major local banks</small></button>
+        </div>
+        <div id="payPane"></div>
+        <button class="btn btn-primary btn-block" id="payBtn" style="margin-top:1.2rem"></button>
+        <div class="secure"><svg class="icon"><use href="#i-lock"/></svg> <span data-i18n="pay.secure">256-bit SSL secured payment · Demo only, no real charge</span></div>
+      </section>
+      <aside class="panel summary" data-fill="summary"></aside>
+    </div>
+  </div>
+</main>
+
+<!-- ================= TICKET ================= -->
+<main class="view" id="view-ticket">
+  <div class="journey-bar" style="padding-bottom:40px"><div class="container"><div class="journey-route" data-i18n="tk.confirmed">Booking confirmed</div></div></div>
+  <div class="container booking-wrap" style="margin-top:-10px">
+    <div class="success-head">
+      <div class="check-anim"><svg class="icon"><use href="#i-check"/></svg></div>
+      <h2 data-i18n="tk.head">You're all set! Have a safe journey.</h2>
+      <p id="ticketSub"></p>
+    </div>
+    <div id="ticketBox"></div>
+    <div class="sms-note" id="smsNote"></div>
+    <div class="ticket-actions">
+      <button class="btn btn-brand" onclick="window.print()"><svg class="icon"><use href="#i-download"/></svg> <span data-i18n="tk.print">Download / Print</span></button>
+      <button class="btn btn-ghost" data-go="home"><svg class="icon"><use href="#i-search"/></svg> <span data-i18n="tk.another">Book another trip</span></button>
+    </div>
+  </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo" data-go="home"><span class="logo-mark"><svg class="icon"><use href="#i-bus"/></svg></span>Yaathra<span>.lk</span></a>
+        <p style="margin:1rem 0 0;max-width:300px;font-size:.92rem" data-i18n="ft.tag">Sri Lanka's friendliest way to book long distance bus seats. Island-wide routes, one simple app.</p>
+        <div class="pay-logos"><span>VISA</span><span>Mastercard</span><span>eZ Cash</span><span>mCash</span><span>LankaQR</span></div>
+      </div>
+      <div><h5 data-i18n="ft.routes">Top routes</h5><ul>
+        <li><a href="#" data-route="Colombo|Kandy" class="rlabel"></a></li>
+        <li><a href="#" data-route="Colombo|Jaffna" class="rlabel"></a></li>
+        <li><a href="#" data-route="Colombo|Matara" class="rlabel"></a></li>
+        <li><a href="#" data-route="Kandy|Trincomalee" class="rlabel"></a></li>
+      </ul></div>
+      <div><h5 data-i18n="ft.help">Help</h5><ul>
+        <li><a href="#" data-manage data-i18n="ft.manage">Manage booking</a></li>
+        <li><a href="#" data-toast="Cancellation is free up to 6 hours before departure." data-i18n-toast="toast.cancel" data-i18n="ft.cancel">Cancellation policy</a></li>
+        <li><a href="#" data-toast="Hotline: 011 2 456 789 (24/7)" data-i18n-toast="toast.contact" data-i18n="ft.contact">Contact us</a></li>
+        <li><a href="#" data-toast="FAQ page coming soon in the full version." data-i18n-toast="toast.faq" data-i18n="ft.faq">FAQ</a></li>
+      </ul></div>
+      <div><h5 data-i18n="ft.company">Company</h5><ul>
+        <li><a href="#why" data-scroll="why" data-i18n="ft.about">About us</a></li>
+        <li><a href="#operators" data-scroll="operators" data-i18n="ft.partner">Partner with us</a></li>
+        <li><a href="#" data-toast="Terms page coming soon in the full version." data-i18n-toast="toast.terms" data-i18n="ft.terms">Terms &amp; privacy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="ft.copy">© 2026 Yaathra.lk · UI demo by G Labs IT Solutions. Bus data is sample data.</span>
+      <span data-i18n="ft.photos">Photos: Wikimedia Commons contributors (CC BY-SA)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Overlays -->
+<div class="overlay" id="loader"><div class="overlay-card"><div class="spinner"></div><b id="loaderText">Processing payment...</b><p style="color:var(--muted);margin:.4rem 0 0;font-size:.9rem" data-i18n="load.wait">Please don't close this window.</p></div></div>
+<div class="overlay" id="manageModal">
+  <div class="overlay-card" style="text-align:left">
+    <button class="modal-close" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    <h3 style="margin:0" data-i18n="m.title">Find my booking</h3>
+    <p style="color:var(--muted);margin:.3rem 0 0;font-size:.9rem" data-i18n="m.sub">Enter your booking reference and mobile number.</p>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <div class="input"><label for="mRef" data-i18n="m.ref">Booking reference</label><input id="mRef" placeholder="YT-XXXXXX" style="text-transform:uppercase"></div>
+      <div class="input"><label for="mMob" data-i18n="m.mob">Mobile number</label><input id="mMob" inputmode="numeric" placeholder="771234567"></div>
+    </div>
+    <button class="btn btn-primary btn-block" id="mFind" data-i18n="m.find">Find booking</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 17h14V6a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3z"/><path d="M5 11h14M8 17v2M16 17v2"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><path d="M6 4v9a2 2 0 0 0 2 2h8M8 15l-1 5M17 15l1 5M18 11H9"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9a3 3 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M14 5v2M14 11v2M14 17v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-refund" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.300a2 2 0 0 1 2.1-.4c.9.3 1.800.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+  <symbol id="i-recline" viewBox="0 0 24 24"><path d="M5 3l3 11h9M8 14l-2 7M17 14v7M12 9h6"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m17 2-5 5-5-5"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z"/></symbol>
+</svg>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

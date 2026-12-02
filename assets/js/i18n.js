@@ -181,6 +181,8 @@ window.YAATHRA_I18N = (function () {
 
   /* Text built in JavaScript: { key: [english, sinhala] }. {x} = placeholder. */
   const DYN = {
+    motionAsk: ["Animations are turned off on this device.", "මෙම උපාංගයේ සජීවිකරණ අක්‍රියයි."],
+    motionOn: ["Turn on", "සක්‍රිය කරන්න"],
     /* 3D seat view */
     v3Title: ["Seat {n}", "ආසන අංක {n}"],
     v3Window: ["Window seat", "කවුළුව අසල ආසනය"],

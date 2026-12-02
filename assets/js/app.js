@@ -55,9 +55,9 @@
   const POPULAR = [
     { from: "Colombo", to: "Kandy", img: "kandy.jpg", note: "Temple of the Tooth · 3 hrs", tag: "Most booked", size: "big" },
     { from: "Colombo", to: "Galle", img: "galle.jpg", note: "Southern Expressway · 2 hrs" },
-    { from: "Colombo", to: "Badulla", img: "ella.jpg", note: "Via Ella & Bandarawela" },
+    { from: "Colombo", to: "Badulla", img: "ella-bridge.jpg", note: "Via Ella & Bandarawela" },
     { from: "Colombo", to: "Trincomalee", img: "trinco.jpg", note: "Night coaches available", size: "wide", tag: "Beach season" },
-    { from: "Colombo", to: "Nuwara Eliya", img: "nuwaraeliya.jpg", note: "Little England · tea country" },
+    { from: "Colombo", to: "Nuwara Eliya", img: "tea-roads.jpg", note: "Little England · tea country" },
     { from: "Colombo", to: "Matara", img: "matara.jpg", note: "Via Mirissa & Weligama" },
     { from: "Colombo", to: "Dambulla", img: "sigiriya.jpg", note: "Gateway to Sigiriya", size: "wide" },
     { from: "Kandy", to: "Colombo", img: "colombo.jpg", note: "Every 20 minutes", size: "wide" }
@@ -102,6 +102,7 @@
   $$("[data-i18n-html]").forEach((el) => (EN[el.dataset.i18nHtml] = el.innerHTML));
   $$("[data-i18n-ph]").forEach((el) => (EN[el.dataset.i18nPh] = el.placeholder));
   $$("[data-i18n-toast]").forEach((el) => (EN[el.dataset.i18nToast] = el.dataset.toast));
+  $$("[data-i18n-label]").forEach((el) => (EN[el.dataset.i18nLabel] = el.getAttribute("aria-label")));
   const st = (k) => (SI() && L.SI[k] ? L.SI[k] : EN[k]);
 
   function applyStatic() {
@@ -110,6 +111,7 @@
     $$("[data-i18n-html]").forEach((el) => (el.innerHTML = st(el.dataset.i18nHtml)));
     $$("[data-i18n-ph]").forEach((el) => (el.placeholder = st(el.dataset.i18nPh)));
     $$("[data-i18n-toast]").forEach((el) => (el.dataset.toast = st(el.dataset.i18nToast)));
+    $$("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", st(el.dataset.i18nLabel)));
     $$(".rlabel").forEach((el) => { const [f, to] = el.dataset.route.split("|"); el.textContent = routeLabel(f, to); });
     $("#langBtnText").textContent = t("langBtn");
     $("#langHint").textContent = t("langHint");
@@ -244,7 +246,7 @@
   }
   window.addEventListener("hashchange", () => render(location.hash.slice(1)));
 
-  function updateHeader() { $("#header").classList.toggle("on-hero", S.view === "home" && window.scrollY < 40); }
+  function updateHeader() { document.body.classList.toggle("is-home", S.view === "home"); $("#header").classList.toggle("on-hero", S.view === "home" && window.scrollY < 40); }
   window.addEventListener("scroll", updateHeader, { passive: true });
 
   /* ---------------- Stepper ---------------- */
@@ -446,11 +448,7 @@
       <div class="seat-grid" style="grid-template-columns:${Array.from({ length: cols }, (_, i) => (i === ty.left ? "18px" : "auto")).join(" ")}">`;
     lay.grid.forEach((row, ri) => {
       if (ri === lay.grid.length - 1) {
-        const startPad = Math.floor((cols - row.length) / 2);
-        for (let i = 0; i < cols; i++) {
-          const s = i >= startPad && i < startPad + row.length ? row[i - startPad] : null;
-          html += s ? seatBtn(s) : `<span></span>`;
-        }
+        html += `<div class="back-row">${row.map(seatBtn).join("")}</div>`;
       } else {
         row.forEach((s) => { html += s ? seatBtn(s) : `<span class="aisle"></span>`; });
       }
@@ -488,7 +486,56 @@
     $$('[data-fill="total"]').forEach((e) => (e.textContent = lkr(tt.total)));
     $$('[data-fill="seatcount"]').forEach((e) => (e.textContent = !sorted.length ? t("noSeats") : sorted.length === 1 ? t("oneSeat", { list: sorted[0] }) : t("nSeats", { n: sorted.length, list: sorted.join(", ") })));
     $$("#view-seats [data-next]").forEach((b) => (b.disabled = !S.seats.length));
+    $$("[data-view3d]").forEach((b) => (b.hidden = !S.seats.length));
   }
+
+  /* ---------------- 3D seat view ---------------- */
+  const v3 = { view: null, opener: null };
+  function v3Paint(mode, seat, moving) {
+    const s = v3.view ? v3.view.info(seat) : null;
+    $("#v3Title").textContent = t("v3Title", { n: seat });
+    if (s) $("#v3Sub").textContent = [t({ window: "v3Window", aisle: "v3Aisle", middle: "v3Middle", back: "v3Back" }[s.kind]), t("v3Row", { n: s.row }), t(s.side === "left" ? "v3Left" : "v3Right")].join(" · ");
+    $$("#v3Steps button").forEach((b) => { b.classList.toggle("on", b.dataset.v3 === mode); b.setAttribute("aria-pressed", b.dataset.v3 === mode); b.disabled = moving; });
+    $("#v3Chips").innerHTML = S.seats.length > 1 ? S.seats.slice().sort((a, b) => a - b).map((n) => `<button type="button" data-v3seat="${n}" class="${n === seat ? "on" : ""}" aria-label="${t("seatN", { n })}" ${moving ? "disabled" : ""}>${n}</button>`).join("") : "";
+    $("#v3Hint").textContent = t(moving ? (mode === "seat" ? "v3HintFly" : "v3HintMove") : { out: "v3HintOut", top: "v3HintTop", seat: "v3HintSeat" }[mode]);
+    $("#v3Legend").classList.toggle("on", mode === "top");
+    $("#v3Go").innerHTML = `${t(mode === "seat" ? "v3Continue" : "v3GoIn")} ${icon("i-right")}`;
+    $("#v3Go").disabled = moving;
+  }
+  function openView3d() {
+    if (!S.bus || !S.seats.length) return;
+    const box = $("#view3d"), seat = S.seats[S.seats.length - 1];
+    v3.opener = document.activeElement; v3.view = null;
+    box.hidden = false; box.classList.remove("ready"); document.body.classList.add("v3-open");
+    v3Paint("out", seat, true); $("#v3Hint").textContent = ""; $("#v3Sub").textContent = `${S.bus.op.name} · ${typeLabel(S.bus.type)}`;
+    $("#v3Close").focus();
+    const opts = { bus: S.bus, ty: TYPES[S.bus.type], layout: seatLayout(S.bus.type), seats: S.seats.slice(), seat, route: routeLabel(S.from, S.to), onMode: v3Paint };
+    YaathraBus3D.open($("#v3Stage"), opts).then((view) => {
+      if (!view) return;
+      v3.view = view; v3Paint(view.mode, seat, false); box.classList.add("ready");
+    }).catch((err) => { console.error(err); closeView3d(); toast(t("v3Fail")); });
+  }
+  function closeView3d() {
+    if ($("#view3d").hidden) return;
+    YaathraBus3D.close(); v3.view = null;
+    $("#v3Stage").textContent = "";
+    $("#view3d").hidden = true; document.body.classList.remove("v3-open");
+    if (v3.opener) v3.opener.focus();
+  }
+  $$("[data-view3d]").forEach((b) => b.addEventListener("click", openView3d));
+  $("#v3Close").addEventListener("click", closeView3d);
+  $("#v3Steps").addEventListener("click", (e) => { const b = e.target.closest("[data-v3]"); if (b && v3.view) v3.view.go(b.dataset.v3); });
+  $("#v3Chips").addEventListener("click", (e) => { const b = e.target.closest("[data-v3seat]"); if (b && v3.view) v3.view.go("seat", +b.dataset.v3seat); });
+  $("#v3Go").addEventListener("click", () => { if (!v3.view) return; if (v3.view.mode === "seat") { closeView3d(); go("details"); } else v3.view.go("seat"); });
+  window.addEventListener("hashchange", closeView3d);
+  document.addEventListener("keydown", (e) => {
+    if ($("#view3d").hidden) return;
+    if (e.key === "Escape") return closeView3d();
+    if (e.key !== "Tab") return;
+    const f = $$("#view3d button:not(:disabled), #view3d canvas"), first = f[0], end = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); end.focus(); }
+    else if (!e.shiftKey && document.activeElement === end) { e.preventDefault(); first.focus(); }
+  });
 
   /* ---------------- Shared fills ---------------- */
   function tripHTML() {
@@ -686,18 +733,30 @@
     if (e.target.closest("[data-manage]")) { e.preventDefault(); openManage(); }
   });
 
-  /* ---------------- Hero slideshow ---------------- */
+  /* ---------------- Landing page motion ---------------- */
   (function () {
-    const slides = $$(".hero-slide"), dots = $$("#heroDots button"); let cur = 0, timer;
+    /* seat view showcase */
+    const tabs = $$("#expTabs button"), pics = $$("#expStage img"), calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cur = 0, timer;
     const show = (n) => {
-      slides[cur].classList.remove("on"); dots[cur].classList.remove("on");
-      cur = (n + slides.length) % slides.length;
-      void slides[cur].offsetWidth; // restart the zoom animation
-      slides[cur].classList.add("on"); dots[cur].classList.add("on");
+      cur = n % tabs.length;
+      tabs.forEach((b, i) => { b.classList.toggle("on", i === cur); b.setAttribute("aria-pressed", i === cur); });
+      pics.forEach((p, i) => p.classList.toggle("on", i === cur));
     };
-    const start = () => { clearInterval(timer); timer = setInterval(() => show(cur + 1), 7000); };
-    dots.forEach((d, i) => d.addEventListener("click", () => { show(i); start(); }));
+    const start = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show(cur + 1), 4500); };
+    tabs.forEach((b, i) => b.addEventListener("click", () => { clearInterval(timer); show(i); }));
     start();
+    if (calm) return;
+    /* the hero photo follows the pointer and the scroll a little */
+    const photo = $("#heroPhoto"); let px = 0, py = 0, queued = false;
+    const paint = () => { queued = false; photo.style.translate = `${px}px ${py + Math.min(window.scrollY, 900) * .18}px`; };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    if (window.matchMedia("(hover: hover)").matches) $(".hero").addEventListener("pointermove", (e) => { px = (e.clientX / innerWidth - .5) * -18; py = (e.clientY / innerHeight - .5) * -10; ask(); });
+    window.addEventListener("scroll", () => { if (S.view === "home" && window.scrollY < 1000) ask(); }, { passive: true });
+    /* sections rise in as they come into view */
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    ["#view-home .section-head", "#view-home .step", "#view-home .feature", "#view-home .review", "#view-home .exp-grid > *", "#view-home .split-media", "#view-home .trust-item"].forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--i", i % 4); io.observe(el); }));
   })();
 
   /* ---------------- Boot ---------------- */

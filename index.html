@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body>
 
@@ -36,17 +37,16 @@
 <!-- ================= HOME ================= -->
 <main class="view active" id="view-home">
   <section class="hero">
-    <div class="hero-slides" aria-hidden="true">
-      <div class="hero-slide on" style="background-image:url('assets/img/hero-coach.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('assets/img/hero-tea-road.jpg')"></div>
-    </div>
-    <div class="hero-dots" id="heroDots"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button></div>
+    <div class="hero-photo" id="heroPhoto" aria-hidden="true"></div>
+    <div class="hero-sun" aria-hidden="true"></div>
+    <div class="mist" aria-hidden="true"></div><div class="mist b" aria-hidden="true"></div>
     <div class="container">
-      <span class="hero-badge fade-up"><span class="dot"></span> <span data-i18n="hero.badge">Luxury A/C coaches · 1,200+ trips today</span></span>
-      <h1 class="fade-up d1" data-i18n-html="hero.h1">Ride in comfort through <em>paradise</em>.</h1>
-      <p class="lead fade-up d2" data-i18n="hero.lead">Misty hills, tea estates and golden beaches. Pick your luxury coach, choose your window seat and get your e-ticket by SMS in under a minute.</p>
-      <button type="button" class="lang-hint fade-up d2" id="langHint">සිංහලෙන් බලන්න →</button>
-
+      <div class="hero-copy">
+        <span class="hero-badge fade-up"><span class="dot"></span> <span data-i18n="hero.badge">Luxury A/C coaches · 1,200+ trips today</span></span>
+        <h1 class="fade-up d1" data-i18n-html="hero.h1">Ride in comfort through <em>paradise</em>.</h1>
+        <p class="lead fade-up d2" data-i18n="hero.lead">Pick your bus, see the view from your own seat and get your ticket by SMS in under a minute.</p>
+      </div>
+      <div class="hero-book">
       <form class="search-card fade-up d3" id="searchForm" autocomplete="off" novalidate>
         <div class="field" data-combo="from">
           <label><svg class="icon"><use href="#i-pin"/></svg> <span data-i18n="search.from">From</span></label>
@@ -78,6 +78,8 @@
         <button type="button" data-route="Colombo|Trincomalee" class="rlabel"></button>
         <button type="button" data-route="Colombo|Badulla" class="rlabel"></button>
       </div>
+      <button type="button" class="lang-hint fade-up d3" id="langHint">සිංහලෙන් බලන්න →</button>
+      </div>
     </div>
   </section>
 
@@ -103,6 +105,30 @@
     </div>
   </section>
 
+  <section class="section exp" id="seatview">
+    <div class="container exp-grid">
+      <div>
+        <span class="eyebrow" data-i18n="exp.eyebrow">360° seat view</span>
+        <h2 data-i18n="exp.h2">See your seat before you book it</h2>
+        <p data-i18n="exp.p">Walk around the bus in 3D, step in through the door and look out of your own window.</p>
+        <div class="exp-tabs" id="expTabs">
+          <button type="button" class="on" aria-pressed="true"><i>1</i><span><b data-i18n="exp.1t">Walk around the bus</b><small data-i18n="exp.1s">Turn it and zoom in from any side</small></span></button>
+          <button type="button" aria-pressed="false"><i>2</i><span><b data-i18n="exp.2t">Lift the roof</b><small data-i18n="exp.2s">See every free and booked seat from above</small></span></button>
+          <button type="button" aria-pressed="false"><i>3</i><span><b data-i18n="exp.3t">Step inside</b><small data-i18n="exp.3s">Walk down the aisle to your own row</small></span></button>
+          <button type="button" aria-pressed="false"><i>4</i><span><b data-i18n="exp.4t">Sit down and look around</b><small data-i18n="exp.4s">The real view from your seat, all 360°</small></span></button>
+        </div>
+        <button type="button" class="btn btn-primary" data-route="Colombo|Kandy"><span data-i18n="exp.btn">Choose a bus and try it</span> <svg class="icon"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="exp-stage" id="expStage">
+        <img class="on" src="assets/img/view-bus.jpg" alt="3D model of a luxury bus on the road" loading="lazy">
+        <img src="assets/img/view-layout.jpg" alt="Seats seen from above with the roof removed" loading="lazy">
+        <img src="assets/img/view-aisle.jpg" alt="Inside the bus, looking down the aisle" loading="lazy">
+        <img src="assets/img/view-seat.jpg" alt="View from a window seat" loading="lazy">
+        <span><svg class="icon"><use href="#i-360"/></svg> 360°</span>
+      </div>
+    </div>
+  </section>
+
   <section class="section how" id="how">
     <div class="container">
       <div class="section-head">
@@ -124,7 +150,7 @@
   <section class="section" id="why">
     <div class="container split">
       <div class="split-media">
-        <img src="assets/img/hill-road.jpg" alt="Winding hill country road through green tea estates and a waterfall in Sri Lanka" loading="lazy">
+        <img src="assets/img/ella-bridge.jpg" alt="Train crossing the Nine Arch Bridge in Ella, Sri Lanka" loading="lazy">
         <div class="float-card a"><div class="float-ico"><svg class="icon"><use href="#i-check"/></svg></div><div><b data-i18n="why.fa">Seat 14 confirmed</b><small data-i18n="why.fas">Colombo → Kandy · 6:30 AM</small></div></div>
         <div class="float-card b"><div class="float-ico" style="background:var(--accent-50);color:var(--accent)"><svg class="icon"><use href="#i-star"/></svg></div><div><b>4.8 / 5</b><small data-i18n="why.fbs">from 38,000+ travellers</small></div></div>
       </div>
@@ -144,7 +170,7 @@
   <section class="section" style="padding-top:0" id="operators">
     <div class="container">
       <div class="banner">
-        <img src="assets/img/tea-fields.jpg" alt="Fresh green tea fields in the Sri Lankan hill country" loading="lazy">
+        <img src="assets/img/coast-sunset.jpg" alt="Palm trees against an orange sunset on the Sri Lankan coast" loading="lazy">
         <span class="eyebrow" style="color:#ffb15c" data-i18n="ops.eyebrow">For bus owners</span>
         <h2 data-i18n="ops.h2">Fill every seat, every trip.</h2>
         <p data-i18n="ops.p">List your buses on Yaathra and sell seats online 24/7. Manage trips, conductors and daily collections from one simple dashboard.</p>
@@ -156,7 +182,7 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section reviews-sec">
     <div class="container">
       <div class="section-head">
         <div>
@@ -251,6 +277,7 @@
         </div>
         <div class="deck-wrap"><div class="deck" id="deck"></div></div>
         <p class="seat-hint" data-i18n="seat.hint">Tap a seat to select it. You can book up to 6 seats in one booking.</p>
+        <button class="view3d-btn under-deck" type="button" data-view3d hidden><svg class="icon"><use href="#i-360"/></svg><span><b data-i18n="v3.btn">View from your seat in 360°</b><small data-i18n="v3.btnSub">See the whole bus in 3D, then step inside</small></span></button>
       </section>
       <aside class="panel summary">
         <h3 data-i18n="sum.trip">Your trip</h3>
@@ -264,6 +291,7 @@
           <select id="dropSel"></select>
         </div>
         <div class="sum-row"><span data-i18n="sum.seats">Seats</span><div class="seat-tags" id="seatTags"><b>-</b></div></div>
+        <button class="view3d-btn in-summary" type="button" data-view3d hidden><svg class="icon"><use href="#i-360"/></svg><span><b data-i18n="v3.btn">View from your seat in 360°</b><small data-i18n="v3.btnSub">See the whole bus in 3D, then step inside</small></span></button>
         <div class="sum-row"><span data-i18n="sum.fare">Fare</span><b data-fill="fare">LKR 0</b></div>
         <div class="sum-row"><span data-i18n="sum.fee">Booking fee</span><b data-fill="fee">LKR 0</b></div>
         <div class="sum-total"><span data-i18n="sum.total">Total</span><b data-fill="total">LKR 0</b></div>
@@ -271,7 +299,7 @@
       </aside>
     </div>
   </div>
-  <div class="mobile-bar"><div><small data-fill="seatcount">No seats selected</small><b data-fill="total">LKR 0</b></div><button class="btn btn-primary" data-next="details" disabled><span data-i18n="btn.continue">Continue</span></button></div>
+  <div class="mobile-bar"><div><small data-fill="seatcount">No seats selected</small><b data-fill="total">LKR 0</b></div><button class="bar-360" type="button" data-view3d hidden data-i18n-label="v3.btn" aria-label="View from your seat in 360°"><svg class="icon"><use href="#i-360"/></svg>360°</button><button class="btn btn-primary" data-next="details" disabled><span data-i18n="btn.continue">Continue</span></button></div>
 </main>
 
 <!-- ================= DETAILS ================= -->
@@ -394,7 +422,7 @@
     </div>
     <div class="footer-bottom">
       <span data-i18n="ft.copy">© 2026 Yaathra.lk · UI demo by G Labs IT Solutions. Bus data is sample data.</span>
-      <span data-i18n="ft.photos">Photos: Wikimedia Commons contributors (CC BY-SA)</span>
+      <span data-i18n="ft.photos">Photos: Dilshan255, Kalablink, Sachin Kaveesha Fernando, Recal Media and other Wikimedia Commons contributors (CC BY-SA, CC0), some edited. 3D scenery: Poly Haven</span>
     </div>
   </div>
 </footer>
@@ -411,6 +439,33 @@
       <div class="input"><label for="mMob" data-i18n="m.mob">Mobile number</label><input id="mMob" inputmode="numeric" placeholder="771234567"></div>
     </div>
     <button class="btn btn-primary btn-block" id="mFind" data-i18n="m.find">Find booking</button>
+  </div>
+</div>
+<div class="v3" id="view3d" role="dialog" aria-modal="true" aria-labelledby="v3Title" hidden>
+  <div class="v3-stage" id="v3Stage"></div>
+  <div class="v3-load" id="v3Load"><div class="spinner"></div><b data-i18n="v3.loading">Preparing your 3D bus...</b></div>
+  <div class="v3-top">
+    <div class="v3-info"><b id="v3Title"></b><small id="v3Sub"></small></div>
+    <div class="v3-steps" id="v3Steps">
+      <button type="button" data-v3="out"><i>1</i><span data-i18n="v3.s1">Whole bus</span></button>
+      <button type="button" data-v3="top"><i>2</i><span data-i18n="v3.s2">Inside layout</span></button>
+      <button type="button" data-v3="seat"><i>3</i><span data-i18n="v3.s3">Seat view</span></button>
+    </div>
+    <button class="v3-close" type="button" id="v3Close" data-i18n-label="v3.close" aria-label="Close 3D view"><svg class="icon"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="v3-bottom">
+    <div class="v3-legend" id="v3Legend">
+      <span><i class="free"></i><em data-i18n="lg.avail">Available</em></span>
+      <span><i class="sel"></i><em data-i18n="lg.sel">Selected</em></span>
+      <span><i class="bk"></i><em data-i18n="lg.booked">Booked</em></span>
+      <span><i class="lad"></i><em data-i18n="lg.lady">Booked by lady</em></span>
+    </div>
+    <p class="v3-hint" id="v3Hint" aria-live="polite"></p>
+    <div class="v3-actions">
+      <div class="v3-chips" id="v3Chips"></div>
+      <button class="btn btn-primary" type="button" id="v3Go"></button>
+    </div>
+    <small class="v3-note" data-i18n="v3.note">3D model for guidance. The actual bus may look slightly different.</small>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -442,6 +497,7 @@
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-360" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><path d="M12 2.5c2.5 2.5 4 5.8 4 9.5s-1.5 7-4 9.5c-2.5-2.5-4-5.8-4-9.5s1.5-7 4-9.5z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/></symbol>
@@ -452,6 +508,7 @@
 </svg>
 
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/bus3d.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

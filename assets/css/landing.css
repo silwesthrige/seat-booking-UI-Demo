@@ -178,12 +178,13 @@ body:not(.is-home) .motion-ask { display: none; }
   #view-home .route-card:active { transform: scale(.97); }
   #view-home .exp-tabs button:active, #view-home .quick-routes button:active { transform: scale(.95); }
 }
+@keyframes heroPhone { to { transform: scale(1.16) translateY(-1.2%); } }
 @keyframes mistPhone { from { transform: translateX(-16%); } to { transform: translateX(16%); } }
 @keyframes railIn { from { opacity: 0; transform: translateX(90px); } }
 @media (max-width: 640px) {
-  #view-home .hero-photo { transform-origin: 50% 50%; }
-  #view-home .mist { bottom: auto; top: 300px; height: 320px; opacity: .75; animation: mistPhone 20s linear infinite alternate; }
-  #view-home .mist.b { top: 190px; opacity: .5; animation: mistPhone 28s linear infinite alternate-reverse; }
+  #view-home .hero-photo { transform-origin: 46% 50%; animation: heroIn 1.8s cubic-bezier(.2, .7, .2, 1) both, heroPhone 9s 1.8s ease-in-out infinite alternate; }
+  #view-home .mist { bottom: auto; top: 300px; height: 320px; opacity: .75; animation: mistPhone 11s linear infinite alternate; }
+  #view-home .mist.b { top: 190px; opacity: .5; animation: mistPhone 15s linear infinite alternate-reverse; }
   #view-home .hero-badge { font-size: .78rem; }
   #view-home .quick-routes { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: calc(100% + 32px); margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; }
   #view-home .quick-routes > * { flex: none; }

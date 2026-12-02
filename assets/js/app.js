@@ -76,8 +76,8 @@
   function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || "null"); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
 
   /* ---------------- Motion ---------------- */
-  // Follows the device setting, unless the visitor turns animations on for this site.
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches && store("yaathra-motion") !== "on";
+  // Animations are on for everyone. A device that asks for less motion (or a phone in battery saver) gets a one-tap switch to turn them off.
+  const asksCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, calm = store("yaathra-calm") === "yes";
   document.documentElement.dataset.motion = calm ? "off" : "on";
 
   /* ---------------- Language ---------------- */
@@ -120,7 +120,7 @@
     $$(".rlabel").forEach((el) => { const [f, to] = el.dataset.route.split("|"); el.textContent = routeLabel(f, to); });
     $("#langBtnText").textContent = t("langBtn");
     $("#langHint").textContent = t("langHint");
-    $("#motionAsk span").textContent = t("motionAsk"); $("#motionOn").textContent = t("motionOn");
+    $("#motionAsk span").textContent = t(calm ? "motionOff" : "motionAsk"); $("#motionOn").textContent = t(calm ? "motionOn" : "motionStop");
     document.title = SI() ? "Yaathra.lk - බස් ආසන ඔන්ලයින් වෙන් කරගන්න" : "Yaathra.lk - Book Bus Seats Online in Sri Lanka";
     ["#fromInput", "#toInput"].forEach((s) => { const c = cityOf($(s).value); if (c) $(s).value = city(c); });
     renderSteppers();
@@ -752,13 +752,11 @@
     const start = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show(cur + 1), 4500); };
     tabs.forEach((b, i) => b.addEventListener("click", () => { clearInterval(timer); show(i); }));
     start();
-    if (calm) {
-      const ask = $("#motionAsk");
-      ask.hidden = store("yaathra-motion") === "no";
-      $("#motionOn").addEventListener("click", () => { store("yaathra-motion", "on"); location.reload(); });
-      $("#motionNo").addEventListener("click", () => { store("yaathra-motion", "no"); ask.hidden = true; });
-      return;
-    }
+    const bar = $("#motionAsk");
+    bar.hidden = !calm && (!asksCalm || store("yaathra-calm") === "no");
+    $("#motionOn").addEventListener("click", () => { store("yaathra-calm", calm ? "no" : "yes"); location.reload(); });
+    $("#motionNo").addEventListener("click", () => { if (!calm) store("yaathra-calm", "no"); bar.hidden = true; });
+    if (calm) return;
     /* the hero photo follows the pointer and the scroll a little */
     const photo = $("#heroPhoto"); let px = 0, py = 0, queued = false;
     const paint = () => { queued = false; photo.style.translate = `${px}px ${py + Math.min(window.scrollY, 900) * .18}px`; };

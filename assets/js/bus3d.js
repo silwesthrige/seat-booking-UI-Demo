@@ -219,13 +219,13 @@ window.YaathraBus3D = (function () {
       for (let i = 0; i < nWin; i++) hole(s, winStart + i * winW + .045, winStart + (i + 1) * winW - .045, WIN_Y0, WIN_Y1);
       if (!isLeft) hole(s, zf + .84, zf + 1.72, .75, WIN_Y1);
     };
-    const sideShape = (isLeft) => {
+    const sideShape = (isLeft, ex = OW) => {
       const s = new T.Shape(), R = .6;
-      s.moveTo(-(zb - BOW_R), SKIRT); s.lineTo(-axR - R, SKIRT); s.absarc(-axR, SKIRT, R, Math.PI, 0, true);
+      s.moveTo(-rearZ(ex, SKIRT), SKIRT); s.lineTo(-axR - R, SKIRT); s.absarc(-axR, SKIRT, R, Math.PI, 0, true);
       s.lineTo(-axF - R, SKIRT); s.absarc(-axF, SKIRT, R, Math.PI, 0, true);
-      s.lineTo(-frontZ(OW, SKIRT), SKIRT);
-      for (let i = 1; i <= 8; i++) { const y = mix(SKIRT, WALL_TOP, i / 8); s.lineTo(-frontZ(OW, y), y); }
-      for (let i = 8; i >= 0; i--) { const y = mix(SKIRT, WALL_TOP, i / 8); s.lineTo(-rearZ(OW, y), y); }
+      s.lineTo(-frontZ(ex, SKIRT), SKIRT);
+      for (let i = 1; i <= 8; i++) { const y = mix(SKIRT, WALL_TOP, i / 8); s.lineTo(-frontZ(ex, y), y); }
+      for (let i = 8; i >= 0; i--) { const y = mix(SKIRT, WALL_TOP, i / 8); s.lineTo(-rearZ(ex, y), y); }
       windows(s, isLeft);
       if (isLeft) hole(s, P.doorZ - .47, P.doorZ + .47, -.4, 1.98, .06);
       return s;
@@ -252,7 +252,7 @@ window.YaathraBus3D = (function () {
     [-1, 1].forEach((sd) => {
       const left = sd < 0, shape = sideShape(left);
       add(new T.ExtrudeGeometry(shape, { depth: .04, bevelEnabled: false, curveSegments: 14 }).rotateY(Math.PI / 2), [paint, rubber], sd > 0 ? HW - .02 : -HW - .02);
-      add(new T.ExtrudeGeometry(shape, { depth: .05, bevelEnabled: false, curveSegments: 8 }).rotateY(Math.PI / 2), liner, sd > 0 ? HW - .075 : -HW + .025);
+      add(new T.ExtrudeGeometry(sideShape(left, HW - .02), { depth: .05, bevelEnabled: false, curveSegments: 8 }).rotateY(Math.PI / 2), liner, sd > 0 ? HW - .075 : -HW + .025);
       add(new T.ExtrudeGeometry(belt(left), { depth: .006, bevelEnabled: false, curveSegments: 8 }).rotateY(Math.PI / 2), gloss, sd > 0 ? HW + .02 : -HW - .026, 0, 0, root, false);
       const g0 = left ? winStart - .06 : zf + .72, g1 = winEnd + .07, pl = new T.PlaneGeometry(g1 - g0, WIN_Y1 - WIN_Y0 + .17);
       add(pl, glassOut, sd * (HW + .03), gy + .015, (g0 + g1) / 2, root, false).rotation.y = sd * Math.PI / 2;
@@ -286,14 +286,16 @@ window.YaathraBus3D = (function () {
     });
 
     /* front */
-    const span = (x0, x1, y0, y1, off) => (u, v) => { const x = mix(x0, x1, u), top = y1 === "top" ? topY(x) : y1, y = mix(y0, top, v); return [x, y, frontZ(x, y) + off]; };
+    /* more points towards the rounded corners */
+    const bend = (x0, x1, u) => OW * Math.sin(mix(Math.asin(clamp(x0 / OW, -1, 1)), Math.asin(clamp(x1 / OW, -1, 1)), u)), IN = OW - .012;
+    const span = (x0, x1, y0, y1, off) => (u, v) => { const x = bend(x0, x1, u), top = y1 === "top" ? topY(x) : y1, y = mix(y0, top, v); return [x, y, frontZ(x, y) + off]; };
     add(sheet(40, 10, span(-OW, OW, SKIRT, .62, 0), true), paint);
     [[-OW, -1.12], [1.12, OW]].forEach(([a, b]) => add(sheet(12, 8, span(a, b, .62, 1.98, 0), true), gloss));
     add(sheet(40, 10, span(-OW, OW, 1.98, "top", 0), true), gloss);
     add(sheet(30, 8, span(-1.13, 1.13, .6, 2, .004), true), glassOut, 0, 0, 0, root, false);
-    add(sheet(30, 6, span(-OW + .05, OW - .05, SKIRT + .1, .64, .06)), liner);
-    add(sheet(30, 6, span(-OW + .06, OW - .06, 1.97, 2.36, .05)), liner);
-    [[-OW + .05, -1.1], [1.1, OW - .05]].forEach(([a, b]) => add(sheet(6, 6, span(a, b, .6, 2, .05)), liner));
+    add(sheet(30, 6, span(-IN, IN, SKIRT + .1, .64, .06)), liner);
+    add(sheet(40, 6, (u, v) => { const x = bend(-IN, IN, u), y = mix(1.97, Math.min(2.42, topY(x) - .01), v); return [x, y, frontZ(x, y) + .05]; }), liner);
+    [[-IN, -1.1], [1.1, IN]].forEach(([a, b]) => add(sheet(14, 6, span(a, b, .6, 2, .05)), liner));
     /* grille, lamps, bumper, badge, wipers */
     add(sheet(30, 4, span(-.62, .62, -.02, .3, -.012), true), gloss);
     for (let i = 0; i < 4; i++) add(sheet(24, 1, span(-.56, .56, .03 + i * .065, .045 + i * .065, -.02), true), chrome);
@@ -326,14 +328,14 @@ window.YaathraBus3D = (function () {
     add(sheet(24, 2, (u, v) => { const x = mix(.95, -.95, u), y = mix(2.03, 2.27, v); return [x, y, frontZ(x, y) - .006]; }), signM, 0, 0, 0, root, false);
 
     /* rear */
-    const rspan = (x0, x1, y0, y1, off) => (u, v) => { const x = mix(x0, x1, u), top = y1 === "top" ? topY(x) : y1, y = mix(y0, top, v); return [x, y, rearZ(x, y) + off]; };
+    const rspan = (x0, x1, y0, y1, off) => (u, v) => { const x = bend(x0, x1, u), top = y1 === "top" ? topY(x) : y1, y = mix(y0, top, v); return [x, y, rearZ(x, y) + off]; };
     add(sheet(40, 8, rspan(-OW, OW, SKIRT, 1.0, 0)), paint);
     [[-OW, -1.0], [1.0, OW]].forEach(([a, b]) => add(sheet(12, 4, rspan(a, b, 1, 1.8, 0)), gloss));
     add(sheet(40, 10, rspan(-OW, OW, 1.8, "top", 0)), paint);
     add(sheet(24, 4, rspan(-1.02, 1.02, .97, 1.83, .004)), glassOut, 0, 0, 0, root, false);
-    add(sheet(30, 4, rspan(-OW + .05, OW - .05, SKIRT + .1, 1.01, -.05), true), liner);
-    add(sheet(30, 4, rspan(-OW + .06, OW - .06, 1.79, 2.36, -.05), true), liner);
-    [[-OW + .05, -.99], [.99, OW - .05]].forEach(([a, b]) => add(sheet(6, 4, rspan(a, b, 1, 1.8, -.05), true), liner));
+    add(sheet(30, 4, rspan(-IN, IN, SKIRT + .1, 1.01, -.05), true), liner);
+    add(sheet(40, 6, (u, v) => { const x = bend(-IN, IN, u), y = mix(1.75, Math.min(2.42, topY(x) - .01), v); return [x, y, rearZ(x, y) - .05]; }, true), liner);
+    [[-IN, -.99], [.99, IN]].forEach(([a, b]) => add(sheet(14, 4, rspan(a, b, 1, 1.8, -.05), true), liner));
     add(sheet(30, 3, rspan(-OW + .02, OW - .02, SKIRT - .02, -.25, .03)), dark);
     const tail = glow("#ff1a22", night ? 3 : 1.1);
     [-1, 1].forEach((sd) => {
@@ -371,8 +373,9 @@ window.YaathraBus3D = (function () {
     const rWhite = rm(white), rLiner = rm(inMat("#e9e6df", .9, { side: T.DoubleSide, envMapIntensity: .22, emissive: "#efeae0", emissiveIntensity: night ? .05 : .2 })), rDark = rm(plastic), rRack = rm(inMat("#d4d1ca", .55, { envMapIntensity: .4, emissive: "#efeae0", emissiveIntensity: night ? .02 : .07 })), rChrome = rm(chrome), rGloss = rm(gloss);
     const lampK = plush ? .55 + lit * 1.5 : .45 + lit * 1.3, rLight = rm(glow("#fff1d6", lampK)), rMood = rm(glow("#57b4ff", .35 + lit * 1.3));
     add(sheet(prof.length - 1, 2, (u, v) => { const [x, y] = prof[Math.round(u * (prof.length - 1))]; return [x, y, mix(frontZ(x, y) - .004, rearZ(x, y) + .004, v)]; }, true), rWhite, 0, 0, 0, roof);
-    const c0 = zf + .75, c1 = zb - .25;
-    add(sheet(24, 2, (u, v) => { const x = mix(-HW + .08, HW - .08, u); return [x, WALL_TOP + .2 - Math.pow(Math.abs(x) / HW, 6) * .16, mix(c0, c1, v)]; }), rLiner, 0, 0, 0, roof);
+    /* ceiling: reaches into both side walls and both end panels, so no daylight shows at the edges */
+    const cw = HW - .04;
+    add(sheet(40, 2, (u, v) => { const x = mix(-cw, cw, u), y = WALL_TOP + .2 - Math.pow(Math.abs(x) / cw, 6) * .24; return [x, y, mix(frontZ(x, y) + .02, rearZ(x, y) - .02, v)]; }), rLiner, 0, 0, 0, roof);
     if (amen.includes("ac")) {
       add(rbox(1.8, .24, 2.3, .11), rWhite, 0, WALL_TOP + .37, zf + len * .4, roof);
       [-.5, .5].forEach((z) => { add(new T.CylinderGeometry(.3, .32, .03, 32), rDark, 0, WALL_TOP + .5, zf + len * .4 + z, roof); for (let i = 1; i < 4; i++) add(new T.TorusGeometry(i * .08, .006, 6, 28).rotateX(Math.PI / 2), rChrome, 0, WALL_TOP + .518, zf + len * .4 + z, roof, false); });
@@ -841,7 +844,7 @@ window.YaathraBus3D = (function () {
       if (post) post.render(scene, cam); else renderer.render(scene, cam);
     }
     let last = performance.now();
-    function loop(now) { raf = requestAnimationFrame(loop); const dt = Math.min(.06, Math.max(0, (now - last) / 1000)); last = now; frame(dt); adapt(now); }
+    function loop(now) { raf = requestAnimationFrame(loop); const dt = Math.min(.12, Math.max(0, (now - last) / 1000)); last = now; frame(dt); adapt(now); }
     /* slow device: first drop the contact shadows, then the resolution */
     let fN = 0, fT = 0;
     function adapt(now) {

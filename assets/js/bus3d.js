@@ -4,7 +4,7 @@
 window.YaathraBus3D = (function () {
   "use strict";
 
-  const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js";
+  const THREE_URLS = ["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js", "https://unpkg.com/three@0.160.0/build/three.min.js"];
   const THREE_SRI = "sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O";
   const BASE = (document.currentScript && document.currentScript.src || "assets/js/bus3d.js").replace(/[^/]*$/, "");
   const COLORS = { free: "#2f4a80", sel: "#0fa37f", m: "#9aa5b1", f: "#dd6fa6" };
@@ -19,7 +19,7 @@ window.YaathraBus3D = (function () {
 
   let T = null, run = null;
   const scripts = {};
-  const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = () => document.documentElement.dataset.motion === "off";
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const mix = (a, b, k) => a + (b - a) * k;
   const ease = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
@@ -39,9 +39,16 @@ window.YaathraBus3D = (function () {
     }
     return scripts[src];
   }
+  /** second address is tried when the first one fails or is too slow */
+  function three() {
+    if (window.THREE) return Promise.resolve();
+    const first = script(THREE_URLS[0], THREE_SRI);
+    const slow = new Promise((ok, bad) => setTimeout(() => bad(new Error("slow")), 9000));
+    return Promise.race([first, slow]).catch(() => Promise.any([first, script(THREE_URLS[1], THREE_SRI)]));
+  }
   const image = (src) => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(new Error("image failed")); i.src = src; });
   async function loadAll(tod) {
-    await Promise.all([window.THREE ? null : script(THREE_URL, THREE_SRI), script(BASE + "bus3d-tex.js"), script(BASE + "bus3d-sky-" + tod + ".js")]);
+    await Promise.all([three(), script(BASE + "bus3d-tex.js"), script(BASE + "bus3d-sky-" + tod + ".js")]);
     T = window.THREE;
     const raw = window.YaathraBus3DAssets, names = Object.keys(raw.tex), sk = raw[tod];
     const [imgs, sky, env] = await Promise.all([Promise.all(names.map((n) => image(raw.tex[n]))), image(sk.sky), image(sk.env)]);
@@ -442,7 +449,7 @@ window.YaathraBus3D = (function () {
     const blobs = new T.InstancedMesh(new T.PlaneGeometry(P.sp.sw * 1.35, .85).rotateX(-Math.PI / 2), blobM, list.length);
     list.forEach((s, i) => { dummy.position.set(s.x, .012, s.z + .06); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); blobs.setMatrixAt(i, dummy.matrix); });
     root.add(blobs);
-    const under = canvasTex(256, 512, (c, w, h) => { c.filter = "blur(22px)"; c.fillStyle = "rgba(0,0,0,.85)"; c.fillRect(44, 44, w - 88, h - 88); });
+    const under = canvasTex(256, 512, (c, w, h) => { c.shadowColor = "rgba(0,0,0,.85)"; c.shadowBlur = 44; c.shadowOffsetX = 1000; c.fillRect(44 - 1000, 44, w - 88, h - 88); });
     const us = new T.Mesh(new T.PlaneGeometry(4, len * 1.16).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: under, transparent: true, depthWrite: false, fog: false })); us.position.set(0, -FLOOR_H + .025, 0); root.add(us);
 
     /* seat numbers on the cushions, all from one texture */

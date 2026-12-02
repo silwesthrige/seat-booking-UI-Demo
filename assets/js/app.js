@@ -75,6 +75,11 @@
 
   function store(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || "null"); localStorage.setItem(key, JSON.stringify(val)); } catch (e) { return null; } }
 
+  /* ---------------- Motion ---------------- */
+  // Follows the device setting, unless the visitor turns animations on for this site.
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches && store("yaathra-motion") !== "on";
+  document.documentElement.dataset.motion = calm ? "off" : "on";
+
   /* ---------------- Language ---------------- */
   let lang = store("yaathra-lang") === "si" ? "si" : "en";
   const SI = () => lang === "si";
@@ -115,6 +120,7 @@
     $$(".rlabel").forEach((el) => { const [f, to] = el.dataset.route.split("|"); el.textContent = routeLabel(f, to); });
     $("#langBtnText").textContent = t("langBtn");
     $("#langHint").textContent = t("langHint");
+    $("#motionAsk span").textContent = t("motionAsk"); $("#motionOn").textContent = t("motionOn");
     document.title = SI() ? "Yaathra.lk - බස් ආසන ඔන්ලයින් වෙන් කරගන්න" : "Yaathra.lk - Book Bus Seats Online in Sri Lanka";
     ["#fromInput", "#toInput"].forEach((s) => { const c = cityOf($(s).value); if (c) $(s).value = city(c); });
     renderSteppers();
@@ -256,7 +262,7 @@
       const cur = +el.dataset.step;
       el.innerHTML = names.map((s, i) => {
         const n = i + 1, cls = n < cur ? "done" : n === cur ? "now" : "";
-        return `<div class="${cls}"><i>${n < cur ? icon("i-check") : n}</i>${s}</div>`;
+        return `<div class="${cls}"><i>${n < cur ? icon("i-check") : n}</i><span>${s}</span></div>`;
       }).join("");
     });
   }
@@ -736,7 +742,7 @@
   /* ---------------- Landing page motion ---------------- */
   (function () {
     /* seat view showcase */
-    const tabs = $$("#expTabs button"), pics = $$("#expStage img"), calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tabs = $$("#expTabs button"), pics = $$("#expStage img");
     let cur = 0, timer;
     const show = (n) => {
       cur = n % tabs.length;
@@ -746,17 +752,33 @@
     const start = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show(cur + 1), 4500); };
     tabs.forEach((b, i) => b.addEventListener("click", () => { clearInterval(timer); show(i); }));
     start();
-    if (calm) return;
+    if (calm) {
+      const ask = $("#motionAsk");
+      ask.hidden = store("yaathra-motion") === "no";
+      $("#motionOn").addEventListener("click", () => { store("yaathra-motion", "on"); location.reload(); });
+      $("#motionNo").addEventListener("click", () => { store("yaathra-motion", "no"); ask.hidden = true; });
+      return;
+    }
     /* the hero photo follows the pointer and the scroll a little */
     const photo = $("#heroPhoto"); let px = 0, py = 0, queued = false;
     const paint = () => { queued = false; photo.style.translate = `${px}px ${py + Math.min(window.scrollY, 900) * .18}px`; };
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
     if (window.matchMedia("(hover: hover)").matches) $(".hero").addEventListener("pointermove", (e) => { px = (e.clientX / innerWidth - .5) * -18; py = (e.clientY / innerHeight - .5) * -10; ask(); });
     window.addEventListener("scroll", () => { if (S.view === "home" && window.scrollY < 1000) ask(); }, { passive: true });
+    /* the sunset photo drifts while the page scrolls */
+    const drift = $(".banner img"); let dq = false;
+    window.addEventListener("scroll", () => {
+      if (dq || S.view !== "home") return; dq = true;
+      requestAnimationFrame(() => { dq = false; const r = drift.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drift.style.translate = `0 ${((r.top + r.height / 2) / innerHeight - .5) * -46}px`; });
+    }, { passive: true });
+    /* swipeable route cards: each photo slides a little inside its card */
+    const rail = $("#routesGrid"); let rq = false;
+    const slide = () => { rq = false; $$(".route-card", rail).forEach((c) => { const r = c.getBoundingClientRect(); c.style.setProperty("--p", Math.max(-1, Math.min(1, (r.left + r.width / 2) / innerWidth - .5)).toFixed(3)); }); };
+    rail.addEventListener("scroll", () => { if (!rq) { rq = true; requestAnimationFrame(slide); } }, { passive: true });
     /* sections rise in as they come into view */
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    ["#view-home .section-head", "#view-home .step", "#view-home .feature", "#view-home .review", "#view-home .exp-grid > *", "#view-home .split-media", "#view-home .trust-item"].forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--i", i % 4); io.observe(el); }));
+    ["#view-home .section-head", "#view-home .step", "#view-home .feature", "#view-home .review", "#view-home .exp-grid > *", "#view-home .split-media", "#view-home .trust-item", "#view-home .steps", "#view-home .routes-grid"].forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--i", i % 4); io.observe(el); }));
   })();
 
   /* ---------------- Boot ---------------- */

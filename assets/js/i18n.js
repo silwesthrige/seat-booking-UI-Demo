@@ -3,6 +3,30 @@
    Dynamic text (built in app.js): both languages live in DYN. */
 window.YAATHRA_I18N = (function () {
   const SI = {
+    /* landing: seat view section */
+    "exp.eyebrow": "360° ආසන දසුන",
+    "exp.h2": "වෙන් කිරීමට පෙර ඔබේ ආසනය දැකගන්න",
+    "exp.p": "3D ආකාරයෙන් බස් රථය වටා ගොස්, දොරෙන් ඇතුළු වී, ඔබේම කවුළුවෙන් පිටත බලන්න.",
+    "exp.1t": "බස් රථය වටා බලන්න",
+    "exp.1s": "ඕනෑම පැත්තකින් කරකවා විශාල කර බලන්න",
+    "exp.2t": "වහලය ඉවත් කර බලන්න",
+    "exp.2s": "හිස් සහ වෙන් කළ සියලු ආසන ඉහළින් බලන්න",
+    "exp.3t": "ඇතුළට යන්න",
+    "exp.3s": "ඔබේ පේළිය දක්වා බස් රථය තුළින් යන්න",
+    "exp.4t": "වාඩි වී අවට බලන්න",
+    "exp.4s": "ඔබේ ආසනයේ සිට පෙනෙන දසුන, අංශක 360ම",
+    "exp.btn": "බසයක් තෝරා අත්හදා බලන්න",
+
+    /* 3D seat view */
+    "v3.btn": "ඔබේ ආසනයේ සිට 360° දසුන බලන්න",
+    "v3.btnSub": "මුළු බස් රථයම 3D ආකාරයෙන් බලා ඇතුළට යන්න",
+    "v3.loading": "3D බස් රථය සූදානම් කරමින්...",
+    "v3.s1": "මුළු බස් රථය",
+    "v3.s2": "ඇතුළත සැලැස්ම",
+    "v3.s3": "ආසනයේ දසුන",
+    "v3.close": "3D දසුන වසන්න",
+    "v3.note": "මෙය මඟපෙන්වීමක් සඳහා වූ 3D ආකෘතියකි. සැබෑ බස් රථය තරමක් වෙනස් විය හැක.",
+
     /* header */
     "nav.routes": "ජනප්‍රිය මාර්ග",
     "nav.how": "භාවිත කරන ආකාරය",
@@ -13,7 +37,7 @@ window.YAATHRA_I18N = (function () {
     /* hero + search */
     "hero.badge": "සුඛෝපභෝගී A/C බස් · අද ගමන් 1,200+",
     "hero.h1": "ලස්සන ලංකාව පුරා <em>සුවපහසු</em> ගමනක්.",
-    "hero.lead": "මීදුම් කඳු, තේ වතු සහ රන්වන් වෙරළ. ඔබ කැමති සුඛෝපභෝගී බස් එක තෝරා, ජනේලය අසල ආසනය වෙන් කර, විනාඩියකටත් අඩු කාලයකින් SMS මගින් ඊ-ටිකට්පත ලබා ගන්න.",
+    "hero.lead": "ඔබේ බස් රථය තෝරන්න, ඔබේම ආසනයේ සිට දසුන බලන්න, විනාඩියකටත් අඩු කාලයකින් SMS මගින් ටිකට්පත ලබා ගන්න.",
     "search.from": "සිට",
     "search.fromPh": "ගමන අරඹන නගරය",
     "search.to": "දක්වා",
@@ -148,7 +172,7 @@ window.YAATHRA_I18N = (function () {
     "ft.partner": "අප සමඟ එක්වන්න",
     "ft.terms": "නියම සහ රහස්‍යතාව",
     "ft.copy": "© 2026 Yaathra.lk · G Labs IT Solutions විසින් නිර්මිත UI demo. බස් තොරතුරු නියැදි දත්ත වේ.",
-    "ft.photos": "ඡායාරූප: Wikimedia Commons දායකයින් (CC BY-SA)",
+    "ft.photos": "ඡායාරූප: Dilshan255, Kalablink, Sachin Kaveesha Fernando, Recal Media සහ Wikimedia Commons දායකයන් (CC BY-SA, CC0), සමහර ඒවා සංස්කරණය කර ඇත. 3D දර්ශන: Poly Haven",
     "toast.cancel": "පිටත්වීමට පැය 6කට පෙර දක්වා නොමිලේ අවලංගු කළ හැක.",
     "toast.contact": "ක්ෂණික ඇමතුම්: 011 2 456 789 (පැය 24 පුරා)",
     "toast.faq": "නිතර අසන ප්‍රශ්න පිටුව සම්පූර්ණ අනුවාදයේ ලැබේ.",
@@ -157,6 +181,23 @@ window.YAATHRA_I18N = (function () {
 
   /* Text built in JavaScript: { key: [english, sinhala] }. {x} = placeholder. */
   const DYN = {
+    /* 3D seat view */
+    v3Title: ["Seat {n}", "ආසන අංක {n}"],
+    v3Window: ["Window seat", "කවුළුව අසල ආසනය"],
+    v3Aisle: ["Aisle seat", "මැද මඟ අසල ආසනය"],
+    v3Middle: ["Middle seat", "මැද ආසනය"],
+    v3Back: ["Back row seat", "පසුපස පේළියේ ආසනය"],
+    v3Left: ["left side", "වම් පැත්ත"],
+    v3Right: ["right side", "දකුණු පැත්ත"],
+    v3Row: ["row {n}", "{n} වන පේළිය"],
+    v3HintOut: ["Drag to turn the bus around", "බස් රථය කරකවා බැලීමට අදින්න"],
+    v3HintTop: ["Drag to look around the seats", "ආසන වටා බැලීමට අදින්න"],
+    v3HintSeat: ["Drag to look around in 360°", "අංශක 360ම බැලීමට අදින්න"],
+    v3HintFly: ["Taking you to your seat...", "ඔබේ ආසනය වෙත යමින්..."],
+    v3HintMove: ["Moving...", "ගමන් කරමින්..."],
+    v3GoIn: ["Go inside to my seat", "ඇතුළට ගොස් මගේ ආසනය බලන්න"],
+    v3Continue: ["Continue booking", "වෙන් කිරීම කරගෙන යන්න"],
+    v3Fail: ["The 3D view could not be opened. Please check your connection.", "3D දසුන විවෘත කළ නොහැකි විය. කරුණාකර අන්තර්ජාල සබඳතාව පරීක්ෂා කරන්න."],
     langBtn: ["සිංහල", "English"],
     langHint: ["සිංහලෙන් බලන්න →", "View in English →"],
     langToast: ["Switched to English", "භාෂාව සිංහලට මාරු විය"],

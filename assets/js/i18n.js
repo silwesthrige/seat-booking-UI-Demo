@@ -172,7 +172,6 @@ window.AASANA_I18N = (function () {
     "ft.partner": "අප සමඟ එක්වන්න",
     "ft.terms": "නියම සහ රහස්‍යතාව",
     "ft.copy": "© 2026 Aasana.lk · G Labs IT Solutions විසින් නිර්මිත UI demo. බස් තොරතුරු නියැදි දත්ත වේ.",
-    "ft.photos": "ඡායාරූප: Dilshan255, Kalablink, Sachin Kaveesha Fernando, Recal Media සහ Wikimedia Commons දායකයන් (CC BY-SA, CC0), සමහර ඒවා සංස්කරණය කර ඇත. 3D දර්ශන: Poly Haven",
     "toast.cancel": "පිටත්වීමට පැය 6කට පෙර දක්වා නොමිලේ අවලංගු කළ හැක.",
     "toast.contact": "ක්ෂණික ඇමතුම්: 011 2 456 789 (පැය 24 පුරා)",
     "toast.faq": "නිතර අසන ප්‍රශ්න පිටුව සම්පූර්ණ අනුවාදයේ ලැබේ.",

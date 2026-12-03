@@ -1,8 +1,8 @@
-/* Yaathra.lk - bus seat booking demo (front-end only, sample data) */
+/* Aasana.lk - bus seat booking demo (front-end only, sample data) */
 (function () {
   "use strict";
 
-  const L = window.YAATHRA_I18N;
+  const L = window.AASANA_I18N;
 
   /* ---------------- Data ---------------- */
   const CITIES = {
@@ -77,11 +77,11 @@
 
   /* ---------------- Motion ---------------- */
   // Animations are on for everyone. A device that asks for less motion (or a phone in battery saver) gets a one-tap switch to turn them off.
-  const asksCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, calm = store("yaathra-calm") === "yes";
+  const asksCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, calm = store("aasana-calm") === "yes";
   document.documentElement.dataset.motion = calm ? "off" : "on";
 
   /* ---------------- Language ---------------- */
-  let lang = store("yaathra-lang") === "si" ? "si" : "en";
+  let lang = store("aasana-lang") === "si" ? "si" : "en";
   const SI = () => lang === "si";
   /** Dynamic string: t("busesFound", {n: 3}) */
   function t(key, vars) {
@@ -121,14 +121,14 @@
     $("#langBtnText").textContent = t("langBtn");
     $("#langHint").textContent = t("langHint");
     $("#motionAsk span").textContent = t(calm ? "motionOff" : "motionAsk"); $("#motionOn").textContent = t(calm ? "motionOn" : "motionStop");
-    document.title = SI() ? "Yaathra.lk - බස් ආසන ඔන්ලයින් වෙන් කරගන්න" : "Yaathra.lk - Book Bus Seats Online in Sri Lanka";
+    document.title = SI() ? "Aasana.lk - බස් ආසන ඔන්ලයින් වෙන් කරගන්න" : "Aasana.lk - Book Bus Seats Online in Sri Lanka";
     ["#fromInput", "#toInput"].forEach((s) => { const c = cityOf($(s).value); if (c) $(s).value = city(c); });
     renderSteppers();
     renderRoutesGrid();
   }
 
   function setLang(l) {
-    lang = l; store("yaathra-lang", l);
+    lang = l; store("aasana-lang", l);
     applyStatic();
     if (S.view && S.view !== "home") render(S.view, true);
     toast(t("langToast"));
@@ -516,14 +516,14 @@
     v3Paint("out", seat, true); $("#v3Hint").textContent = ""; $("#v3Sub").textContent = `${S.bus.op.name} · ${typeLabel(S.bus.type)}`;
     $("#v3Close").focus();
     const opts = { bus: S.bus, ty: TYPES[S.bus.type], layout: seatLayout(S.bus.type), seats: S.seats.slice(), seat, route: routeLabel(S.from, S.to), onMode: v3Paint };
-    YaathraBus3D.open($("#v3Stage"), opts).then((view) => {
+    AasanaBus3D.open($("#v3Stage"), opts).then((view) => {
       if (!view) return;
       v3.view = view; v3Paint(view.mode, seat, false); box.classList.add("ready");
     }).catch((err) => { console.error(err); closeView3d(); toast(t("v3Fail")); });
   }
   function closeView3d() {
     if ($("#view3d").hidden) return;
-    YaathraBus3D.close(); v3.view = null;
+    AasanaBus3D.close(); v3.view = null;
     $("#v3Stage").textContent = "";
     $("#view3d").hidden = true; document.body.classList.remove("v3-open");
     if (v3.opener) v3.opener.focus();
@@ -652,13 +652,13 @@
     setTimeout(() => ($("#loaderText").textContent = t("reserving")), 900);
     setTimeout(() => {
       LD.classList.remove("open");
-      const ref = "YT-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const ref = "AS-" + Math.random().toString(36).slice(2, 8).toUpperCase();
       S.booking = {
         ref, from: S.from, to: S.to, date: S.date, bus: { op: S.bus.op, type: S.bus.type, dep: S.bus.dep, dur: S.bus.dur, busNo: S.bus.busNo },
         seats: S.seats.slice().sort((a, b) => a - b), pax: S.pax, board: S.board, drop: S.drop, contact: S.contact, total: totals().total, pay: S.pay
       };
       S.pax.forEach((p) => (S.bus.booked[p.seat] = p.gender));
-      const all = store("yaathra-bookings") || {}; all[ref] = S.booking; store("yaathra-bookings", all);
+      const all = store("aasana-bookings") || {}; all[ref] = S.booking; store("aasana-bookings", all);
       go("ticket");
     }, 1900);
   });
@@ -717,7 +717,7 @@
   $("#mFind").addEventListener("click", () => {
     const ref = $("#mRef").value.trim().toUpperCase();
     let mob = $("#mMob").value.replace(/\D/g, ""); if (mob.startsWith("0")) mob = mob.slice(1);
-    const bk = (store("yaathra-bookings") || {})[ref];
+    const bk = (store("aasana-bookings") || {})[ref];
     if (!bk || bk.contact.mobile !== mob) return toast(t("notFound"));
     modal.classList.remove("open"); S.booking = bk; go("ticket");
   });
@@ -753,9 +753,9 @@
     tabs.forEach((b, i) => b.addEventListener("click", () => { clearInterval(timer); show(i); }));
     start();
     const bar = $("#motionAsk");
-    bar.hidden = !calm && (!asksCalm || store("yaathra-calm") === "no");
-    $("#motionOn").addEventListener("click", () => { store("yaathra-calm", calm ? "no" : "yes"); location.reload(); });
-    $("#motionNo").addEventListener("click", () => { if (!calm) store("yaathra-calm", "no"); bar.hidden = true; });
+    bar.hidden = !calm && (!asksCalm || store("aasana-calm") === "no");
+    $("#motionOn").addEventListener("click", () => { store("aasana-calm", calm ? "no" : "yes"); location.reload(); });
+    $("#motionNo").addEventListener("click", () => { if (!calm) store("aasana-calm", "no"); bar.hidden = true; });
     if (calm) return;
     /* the hero photo follows the pointer and the scroll a little */
     const photo = $("#heroPhoto"); let px = 0, py = 0, queued = false;
@@ -777,6 +777,29 @@
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     ["#view-home .section-head", "#view-home .step", "#view-home .feature", "#view-home .review", "#view-home .exp-grid > *", "#view-home .split-media", "#view-home .trust-item", "#view-home .steps", "#view-home .routes-grid"].forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--i", i % 4); io.observe(el); }));
+  })();
+
+  /* ---------------- Opening animation ---------------- */
+  (function () {
+    const box = $("#intro");
+    if (!box || document.documentElement.classList.contains("no-intro")) { if (box) box.remove(); return; }
+    try { sessionStorage.setItem("aasana-intro", "1"); } catch (e) { /* private mode */ }
+    document.body.classList.add("intro-on");
+    const logo = $("#introLogo"), target = $(".site-header .logo img");
+    let done = false;
+    const finish = () => { if (done) return; done = true; document.body.classList.remove("intro-on"); box.remove(); };
+    /* after the logo has formed, it flies into the header while the page shows through */
+    const fly = () => {
+      if (done) return;
+      const a = logo.getBoundingClientRect(), b = target.getBoundingClientRect();
+      box.classList.add("open");
+      if (!b.width) { logo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" }).onfinish = finish; return; }
+      logo.animate([{ transform: "none" }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})` }],
+        { duration: 560, easing: "cubic-bezier(.6, 0, .2, 1)", fill: "forwards" }).onfinish = finish;
+    };
+    const timer = setTimeout(fly, 1000);
+    box.addEventListener("click", () => { clearTimeout(timer); fly(); });
+    document.addEventListener("keydown", () => { clearTimeout(timer); fly(); }, { once: true });
   })();
 
   /* ---------------- Boot ---------------- */

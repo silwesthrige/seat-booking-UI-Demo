@@ -1,13 +1,13 @@
-/* Yaathra.lk - 3D bus and 360 seat view.
+/* Aasana.lk - 3D bus and 360 seat view.
    Loads three.js and the photo textures only when the viewer is opened, so the normal pages stay light.
    Units are metres. The front of the bus is -z, the passenger door is on the left (-x). */
-window.YaathraBus3D = (function () {
+window.AasanaBus3D = (function () {
   "use strict";
 
   const THREE_URLS = ["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js", "https://unpkg.com/three@0.160.0/build/three.min.js"];
   const THREE_SRI = "sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O";
   const BASE = (document.currentScript && document.currentScript.src || "assets/js/bus3d.js").replace(/[^/]*$/, "");
-  const COLORS = { free: "#2f4a80", sel: "#0fa37f", m: "#9aa5b1", f: "#dd6fa6" };
+  const COLORS = { free: "#4a515c", sel: "#1a73ff", m: "#a9b1bb", f: "#dd6fa6" };
   const SPEC = {
     normal: { sw: .42, aisle: .36, pitch: .76, plush: false },
     semi: { sw: .42, aisle: .36, pitch: .80, plush: false },
@@ -51,7 +51,7 @@ window.YaathraBus3D = (function () {
   async function loadAll(tod) {
     await Promise.all([three(), script(BASE + "bus3d-tex.js"), script(BASE + "bus3d-sky-" + tod + ".js")]);
     T = window.THREE;
-    const raw = window.YaathraBus3DAssets, names = Object.keys(raw.tex), sk = raw[tod];
+    const raw = window.AasanaBus3DAssets, names = Object.keys(raw.tex), sk = raw[tod];
     const [imgs, sky, env] = await Promise.all([Promise.all(names.map((n) => image(raw.tex[n]))), image(sk.sky), image(sk.env)]);
     const img = {}; names.forEach((n, i) => (img[n] = imgs[i]));
     return { img, sky, env, sun: sk.sun, ground: sk.ground, tod };
@@ -495,7 +495,7 @@ window.YaathraBus3D = (function () {
       add(tube([[a + .04, .1, zf + FRONT_LEN - .14], [a + .04, 1.02, zf + FRONT_LEN - .14], [a + .12, 1.08, zf + FRONT_LEN - .14], [b - .12, 1.08, zf + FRONT_LEN - .14], [b - .04, 1.02, zf + FRONT_LEN - .14], [b - .04, .1, zf + FRONT_LEN - .14]], .016, 40), barM);
     });
     if (amen.includes("tv")) {
-      const scr = canvasTex(512, 288, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#0d7a63"); g.addColorStop(1, "#0b1a26"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = "800 62px 'Plus Jakarta Sans', sans-serif"; c.textAlign = "center"; c.fillText("Yaathra.lk", w / 2, h / 2 + 20); });
+      const scr = canvasTex(512, 288, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#12c3ff"); g.addColorStop(.6, "#0a49e0"); g.addColorStop(1, "#041a5e"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = "800 62px 'Plus Jakarta Sans', sans-serif"; c.textAlign = "center"; c.fillText("Aasana.lk", w / 2, h / 2 + 20); });
       add(rbox(.82, .49, .05, .02), rGloss, P.aisleX, 2.0, zf + 1.6, roof);
       add(new T.PlaneGeometry(.76, .43), rm(new T.MeshBasicMaterial({ map: scr })), P.aisleX, 2.0, zf + 1.627, roof, false);
     }
@@ -546,7 +546,7 @@ window.YaathraBus3D = (function () {
     const pins = {};
     o.seats.forEach((n) => {
       const tex = canvasTex(128, 160, (c) => {
-        c.fillStyle = "#ff8a1f"; c.beginPath(); c.arc(64, 60, 54, Math.PI * .82, Math.PI * .18); c.lineTo(64, 154); c.closePath(); c.fill();
+        const pg = c.createLinearGradient(0, 0, 128, 160); pg.addColorStop(0, "#19c4ff"); pg.addColorStop(1, "#0a3fd6"); c.fillStyle = pg; c.beginPath(); c.arc(64, 60, 54, Math.PI * .82, Math.PI * .18); c.lineTo(64, 154); c.closePath(); c.fill();
         c.fillStyle = "#fff"; c.beginPath(); c.arc(64, 60, 40, 0, 7); c.fill();
         c.fillStyle = "#0f1d2b"; c.font = "800 44px 'Plus Jakarta Sans', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n, 64, 63);
       });

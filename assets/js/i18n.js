@@ -1,7 +1,7 @@
-/* Yaathra.lk - English / Sinhala strings.
+/* Aasana.lk - English / Sinhala strings.
    Static page text: English comes from the HTML itself, Sinhala lives in SI below.
    Dynamic text (built in app.js): both languages live in DYN. */
-window.YAATHRA_I18N = (function () {
+window.AASANA_I18N = (function () {
   const SI = {
     /* landing: seat view section */
     "exp.eyebrow": "360° ආසන දසුන",
@@ -30,7 +30,7 @@ window.YAATHRA_I18N = (function () {
     /* header */
     "nav.routes": "ජනප්‍රිය මාර්ග",
     "nav.how": "භාවිත කරන ආකාරය",
-    "nav.why": "ඇයි යාත්‍රා",
+    "nav.why": "ඇයි Aasana.lk",
     "nav.ops": "බස් හිමියන්ට",
     "hdr.booking": "මගේ වෙන්කිරීම",
 
@@ -73,7 +73,7 @@ window.YAATHRA_I18N = (function () {
     "why.fa": "ආසන අංක 14 තහවුරුයි",
     "why.fas": "කොළඹ → මහනුවර · පෙ.ව. 6:30",
     "why.fbs": "මගීන් 38,000+ ගෙන්",
-    "why.eyebrow": "ඇයි යාත්‍රා",
+    "why.eyebrow": "ඇයි Aasana.lk",
     "why.h2": "පෝලිම් නැතිව දිවයින පුරා යන්න",
     "why.1t": "සෑම වර්ගයකම බස්", "why.1p": "විශ්වාසනීය ධාවකයන්ගේ සාමාන්‍ය, අර්ධ සුඛෝපභෝගී, A/C සුඛෝපභෝගී සහ සුපිරි සුඛෝපභෝගී බස්.",
     "why.2t": "පහසුවෙන් අවලංගු කිරීම", "why.2p": "පිටත්වීමට පැය 6කට පෙර දක්වා අවලංගු කළ හැකි අතර, වැඩ කරන දින 3ක් ඇතුළත මුදල් ආපසු ලැබේ.",
@@ -83,7 +83,7 @@ window.YAATHRA_I18N = (function () {
     /* banner */
     "ops.eyebrow": "බස් හිමියන් සඳහා",
     "ops.h2": "සෑම ගමනකම සෑම ආසනයක්ම පුරවන්න.",
-    "ops.p": "ඔබේ බස් යාත්‍රා වෙත එක් කර දිවා රෑ නොබලා ඔන්ලයින් ටිකට් විකුණන්න. ගමන්, කොන්දොස්තරවරුන් සහ දෛනික ආදායම එකම සරල පුවරුවකින් කළමනාකරණය කරන්න.",
+    "ops.p": "ඔබේ බස් Aasana.lk වෙත එක් කර දිවා රෑ නොබලා ඔන්ලයින් ටිකට් විකුණන්න. ගමන්, කොන්දොස්තරවරුන් සහ දෛනික ආදායම එකම සරල පුවරුවකින් කළමනාකරණය කරන්න.",
     "ops.btn1": "හවුල්කරුවෙකු වන්න",
     "ops.btn2": "ධාවක පුවරුව බලන්න",
     "toast.partner": "ස්තූතියි! අපේ කණ්ඩායම වැඩ කරන දිනයක් ඇතුළත ඔබව අමතනු ඇත.",
@@ -171,7 +171,7 @@ window.YAATHRA_I18N = (function () {
     "ft.about": "අප ගැන",
     "ft.partner": "අප සමඟ එක්වන්න",
     "ft.terms": "නියම සහ රහස්‍යතාව",
-    "ft.copy": "© 2026 Yaathra.lk · G Labs IT Solutions විසින් නිර්මිත UI demo. බස් තොරතුරු නියැදි දත්ත වේ.",
+    "ft.copy": "© 2026 Aasana.lk · G Labs IT Solutions විසින් නිර්මිත UI demo. බස් තොරතුරු නියැදි දත්ත වේ.",
     "ft.photos": "ඡායාරූප: Dilshan255, Kalablink, Sachin Kaveesha Fernando, Recal Media සහ Wikimedia Commons දායකයන් (CC BY-SA, CC0), සමහර ඒවා සංස්කරණය කර ඇත. 3D දර්ශන: Poly Haven",
     "toast.cancel": "පිටත්වීමට පැය 6කට පෙර දක්වා නොමිලේ අවලංගු කළ හැක.",
     "toast.contact": "ක්ෂණික ඇමතුම්: 011 2 456 789 (පැය 24 පුරා)",

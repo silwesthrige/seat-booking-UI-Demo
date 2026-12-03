@@ -3,27 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Yaathra.lk - Book Bus Seats Online in Sri Lanka</title>
+  <title>Aasana.lk - Book Bus Seats Online in Sri Lanka</title>
   <meta name="description" content="Book express and luxury bus seats across Sri Lanka in under a minute. Pick your seat, pay online and get your e-ticket by SMS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0a3fd6">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <script>try { if (sessionStorage.getItem("aasana-intro") || localStorage.getItem("aasana-calm") === '"yes"') document.documentElement.classList.add("no-intro"); } catch (e) {}</script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body>
+<!-- Opening animation: the A drops in, the name slides out of it, then the logo flies to the header -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-logo" id="introLogo">
+    <span class="intro-ring"></span>
+    <img class="intro-mark" src="assets/img/aasana-logo.png" alt="" width="230" height="44">
+    <img class="intro-word" src="assets/img/aasana-logo.png" alt="" width="230" height="44">
+    <span class="intro-shine"></span>
+  </div>
+</div>
 
 <!-- ================= HEADER ================= -->
 <header class="site-header on-hero" id="header">
   <div class="container header-inner">
     <a href="#home" class="logo" data-go="home">
-      <span class="logo-mark"><svg class="icon"><use href="#i-bus"/></svg></span>
-      Yaathra<span>.lk</span>
+      <img src="assets/img/aasana-logo.png" alt="Aasana.lk" width="207" height="40">
     </a>
     <nav class="nav-links">
       <a href="#routes" data-scroll="routes" data-i18n="nav.routes">Popular Routes</a>
       <a href="#how" data-scroll="how" data-i18n="nav.how">How it Works</a>
-      <a href="#why" data-scroll="why" data-i18n="nav.why">Why Yaathra</a>
+      <a href="#why" data-scroll="why" data-i18n="nav.why">Why Aasana.lk</a>
       <a href="#operators" data-scroll="operators" data-i18n="nav.ops">For Operators</a>
     </nav>
     <div class="header-actions">
@@ -155,7 +167,7 @@
         <div class="float-card b"><div class="float-ico" style="background:var(--accent-50);color:var(--accent)"><svg class="icon"><use href="#i-star"/></svg></div><div><b>4.8 / 5</b><small data-i18n="why.fbs">from 38,000+ travellers</small></div></div>
       </div>
       <div>
-        <span class="eyebrow" data-i18n="why.eyebrow">Why Yaathra</span>
+        <span class="eyebrow" data-i18n="why.eyebrow">Why Aasana.lk</span>
         <h2 class="why-h2" data-i18n="why.h2">Travel the island without the queue</h2>
         <div class="features">
           <div class="feature"><div class="trust-ico"><svg class="icon"><use href="#i-bus"/></svg></div><div><h4 data-i18n="why.1t">Every type of bus</h4><p data-i18n="why.1p">Normal, semi-luxury, A/C luxury and super luxury coaches from trusted operators.</p></div></div>
@@ -173,7 +185,7 @@
         <img src="assets/img/coast-sunset.jpg" alt="Palm trees against an orange sunset on the Sri Lankan coast" loading="lazy">
         <span class="eyebrow" style="color:#ffb15c" data-i18n="ops.eyebrow">For bus owners</span>
         <h2 data-i18n="ops.h2">Fill every seat, every trip.</h2>
-        <p data-i18n="ops.p">List your buses on Yaathra and sell seats online 24/7. Manage trips, conductors and daily collections from one simple dashboard.</p>
+        <p data-i18n="ops.p">List your buses on Aasana.lk and sell seats online 24/7. Manage trips, conductors and daily collections from one simple dashboard.</p>
         <div class="banner-actions">
           <button class="btn btn-primary" data-toast="Thanks! Our partner team will call you within 1 working day." data-i18n-toast="toast.partner"><span data-i18n="ops.btn1">Become a Partner</span></button>
           <button class="btn btn-ghost" data-toast="Operator dashboard is not part of this demo." data-i18n-toast="toast.dash"><span data-i18n="ops.btn2">See Operator Dashboard</span></button>
@@ -398,7 +410,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#home" class="logo" data-go="home"><span class="logo-mark"><svg class="icon"><use href="#i-bus"/></svg></span>Yaathra<span>.lk</span></a>
+        <a href="#home" class="logo" data-go="home"><img src="assets/img/aasana-logo-white.png" alt="Aasana.lk" width="207" height="40"></a>
         <p style="margin:1rem 0 0;max-width:300px;font-size:.92rem" data-i18n="ft.tag">Sri Lanka's friendliest way to book long distance bus seats. Island-wide routes, one simple app.</p>
         <div class="pay-logos"><span>VISA</span><span>Mastercard</span><span>eZ Cash</span><span>mCash</span><span>LankaQR</span></div>
       </div>
@@ -421,7 +433,7 @@
       </ul></div>
     </div>
     <div class="footer-bottom">
-      <span data-i18n="ft.copy">© 2026 Yaathra.lk · UI demo by G Labs IT Solutions. Bus data is sample data.</span>
+      <span data-i18n="ft.copy">© 2026 Aasana.lk · UI demo by G Labs IT Solutions. Bus data is sample data.</span>
       <span data-i18n="ft.photos">Photos: Dilshan255, Kalablink, Sachin Kaveesha Fernando, Recal Media and other Wikimedia Commons contributors (CC BY-SA, CC0), some edited. 3D scenery: Poly Haven</span>
     </div>
   </div>
@@ -435,7 +447,7 @@
     <h3 style="margin:0" data-i18n="m.title">Find my booking</h3>
     <p style="color:var(--muted);margin:.3rem 0 0;font-size:.9rem" data-i18n="m.sub">Enter your booking reference and mobile number.</p>
     <div class="form-grid" style="grid-template-columns:1fr">
-      <div class="input"><label for="mRef" data-i18n="m.ref">Booking reference</label><input id="mRef" placeholder="YT-XXXXXX" style="text-transform:uppercase"></div>
+      <div class="input"><label for="mRef" data-i18n="m.ref">Booking reference</label><input id="mRef" placeholder="AS-XXXXXX" style="text-transform:uppercase"></div>
       <div class="input"><label for="mMob" data-i18n="m.mob">Mobile number</label><input id="mMob" inputmode="numeric" placeholder="771234567"></div>
     </div>
     <button class="btn btn-primary btn-block" id="mFind" data-i18n="m.find">Find booking</button>

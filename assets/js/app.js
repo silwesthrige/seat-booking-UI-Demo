@@ -125,6 +125,8 @@
     ["#fromInput", "#toInput"].forEach((s) => { const c = cityOf($(s).value); if (c) $(s).value = city(c); });
     renderSteppers();
     renderRoutesGrid();
+    renderBoard();
+    renderMap();
   }
 
   function setLang(l) {
@@ -275,13 +277,13 @@
       const si = L.POPULAR[`${r.from}|${r.to}`] || [];
       const note = SI() && si[0] ? si[0] : r.note;
       const tag = r.tag ? (SI() && si[1] ? si[1] : r.tag) : "";
-      return `<button class="route-card ${r.size || ""}" data-route="${r.from}|${r.to}">
+      return `<button class="route-card" data-route="${r.from}|${r.to}">
         <img src="assets/img/${r.img}" alt="${r.to}, Sri Lanka" loading="lazy">
-        ${tag ? `<span class="route-tag">${tag}</span>` : ""}
-        <div class="route-info">
-          <div><h3>${city(r.from)} ${icon("i-right")} ${city(r.to)}</h3><p>${note}</p></div>
-          <div class="route-price"><small>${t("from")}</small><b>${lkr(minPrice(r.from, r.to))}</b></div>
-        </div>
+        <span class="route-info">
+          <b>${city(r.from)} - ${city(r.to)}</b>
+          <small>${note}</small>
+          <span class="route-price">${t("from")} <b>${lkr(minPrice(r.from, r.to))}</b></span>
+        </span>
       </button>`;
     }).join("");
   }
@@ -308,8 +310,11 @@
       box.innerHTML = items.length
         ? items.map((c, i) => `<button type="button" data-city="${c}" class="${i === hl ? "hl" : ""}"><span class="pin">${icon("i-pin")}</span>${city(c)}${SI() ? ` <span class="en-sub">${c}</span>` : ""}<small>${province(c)}</small></button>`).join("")
         : `<div style="padding:.8rem;color:var(--muted);font-size:.9rem">${t("noCity")}</div>`;
+      $$(".suggest.open").forEach((x) => x !== box && x.classList.remove("open"));
       box.classList.add("open");
+      field.classList.add("is-open");
     };
+    const shut = () => { box.classList.remove("open"); field.classList.remove("is-open"); };
     input.addEventListener("focus", () => { input.select(); list(); });
     input.addEventListener("input", list);
     input.addEventListener("keydown", (e) => {
@@ -319,19 +324,22 @@
         e.preventDefault(); hl = (hl + (e.key === "ArrowDown" ? 1 : -1) + btns.length) % btns.length;
         btns.forEach((b, i) => b.classList.toggle("hl", i === hl)); btns[hl].scrollIntoView({ block: "nearest" });
       } else if (e.key === "Enter" && box.classList.contains("open") && hl >= 0) { e.preventDefault(); pick(btns[hl].dataset.city); }
-      else if (e.key === "Escape") box.classList.remove("open");
+      else if (e.key === "Escape") shut();
     });
     box.addEventListener("mousedown", (e) => { const b = e.target.closest("[data-city]"); if (b) { e.preventDefault(); pick(b.dataset.city); } });
     input.addEventListener("blur", () => {
-      box.classList.remove("open");
+      shut();
       const match = cityOf(input.value);
       if (match) input.value = city(match);
     });
     function pick(c) {
-      input.value = city(c); box.classList.remove("open");
+      input.value = city(c); shut();
       if (field.dataset.combo === "from") $("#toInput").focus(); else $("#dateInput").focus();
     }
   });
+
+  /* a tap anywhere else closes the city lists */
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest("[data-combo]")) $$("[data-combo]").forEach((f) => { $(".suggest", f).classList.remove("open"); f.classList.remove("is-open"); }); });
 
   $("#swapBtn").addEventListener("click", () => { const a = $("#fromInput"), b = $("#toInput"); [a.value, b.value] = [b.value, a.value]; });
 
@@ -739,7 +747,7 @@
     if (e.target.closest("[data-manage]")) { e.preventDefault(); openManage(); }
   });
 
-  /* ---------------- Landing page motion ---------------- */
+  /* ---------------- Landing page ---------------- */
   (function () {
     /* seat view showcase */
     const tabs = $$("#expTabs button"), pics = $$("#expStage img");
@@ -749,35 +757,93 @@
       tabs.forEach((b, i) => { b.classList.toggle("on", i === cur); b.setAttribute("aria-pressed", i === cur); });
       pics.forEach((p, i) => p.classList.toggle("on", i === cur));
     };
-    const start = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show(cur + 1), 4500); };
+    if (!calm) timer = setInterval(() => show(cur + 1), 5000);
     tabs.forEach((b, i) => b.addEventListener("click", () => { clearInterval(timer); show(i); }));
-    start();
     const bar = $("#motionAsk");
     bar.hidden = !calm && (!asksCalm || store("aasana-calm") === "no");
     $("#motionOn").addEventListener("click", () => { store("aasana-calm", calm ? "no" : "yes"); location.reload(); });
     $("#motionNo").addEventListener("click", () => { if (!calm) store("aasana-calm", "no"); bar.hidden = true; });
-    if (calm) return;
-    /* the hero photo follows the pointer and the scroll a little */
-    const photo = $("#heroPhoto"); let px = 0, py = 0, queued = false;
-    const paint = () => { queued = false; photo.style.translate = `${px}px ${py + Math.min(window.scrollY, 900) * .18}px`; };
-    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-    if (window.matchMedia("(hover: hover)").matches) $(".hero").addEventListener("pointermove", (e) => { px = (e.clientX / innerWidth - .5) * -18; py = (e.clientY / innerHeight - .5) * -10; ask(); });
-    window.addEventListener("scroll", () => { if (S.view === "home" && window.scrollY < 1000) ask(); }, { passive: true });
-    /* the sunset photo drifts while the page scrolls */
-    const drift = $(".banner img"); let dq = false;
-    window.addEventListener("scroll", () => {
-      if (dq || S.view !== "home") return; dq = true;
-      requestAnimationFrame(() => { dq = false; const r = drift.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drift.style.translate = `0 ${((r.top + r.height / 2) / innerHeight - .5) * -46}px`; });
-    }, { passive: true });
-    /* swipeable route cards: each photo slides a little inside its card */
-    const rail = $("#routesGrid"); let rq = false;
-    const slide = () => { rq = false; $$(".route-card", rail).forEach((c) => { const r = c.getBoundingClientRect(); c.style.setProperty("--p", Math.max(-1, Math.min(1, (r.left + r.width / 2) / innerWidth - .5)).toFixed(3)); }); };
-    rail.addEventListener("scroll", () => { if (!rq) { rq = true; requestAnimationFrame(slide); } }, { passive: true });
-    /* sections rise in as they come into view */
-    if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    ["#view-home .section-head", "#view-home .step", "#view-home .feature", "#view-home .review", "#view-home .exp-grid > *", "#view-home .split-media", "#view-home .trust-item", "#view-home .steps", "#view-home .routes-grid"].forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--i", i % 4); io.observe(el); }));
+    if (calm || !("IntersectionObserver" in window)) return;
+    /* sections come in gently as they reach the screen */
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+    ["#view-home .section-head", "#view-home .route-card", "#view-home .board", "#view-home .exp-grid > *", "#view-home .step", "#view-home .banner", "#view-home .faq-grid > *", "#view-home .map-side", "#view-home .map-wrap"].forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--i", i % 4); io.observe(el); }));
   })();
+
+  /* ---------------- Light and dark mode ---------------- */
+  $("#themeBtn").addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light"; store("aasana-theme", dark ? "dark" : "light");
+    $('meta[name="theme-color"]').content = dark ? "#0b1120" : "#0a3fd6";
+    toast(t(dark ? "themeDark" : "themeLight"));
+  });
+
+  /* ---------------- Route map ---------------- */
+  // Rough outline of the island, as [longitude, latitude]
+  const COAST = [[80.06, 9.82], [80.3, 9.8], [80.6, 9.45], [80.85, 9.1], [81.08, 8.78], [81.24, 8.55], [81.36, 8.25], [81.55, 7.95], [81.7, 7.6], [81.84, 7.25], [81.88, 6.95], [81.8, 6.62],
+    [81.64, 6.4], [81.36, 6.2], [81.05, 6.1], [80.72, 5.97], [80.45, 5.93], [80.2, 6.02], [80.05, 6.25], [79.96, 6.6], [79.86, 6.95], [79.83, 7.3], [79.81, 7.62], [79.82, 8.0],
+    [79.76, 8.3], [79.88, 8.58], [79.94, 8.9], [80.06, 9.2], [79.96, 9.45], [79.92, 9.68]];
+  const MAP_W = 360, MAP_H = 590, P = ([lon, lat]) => [((lon - 79.55) / 2.5) * MAP_W, ((9.95 - lat) / 4.1) * MAP_H];
+  const MAP_TO = ["Jaffna", "Vavuniya", "Anuradhapura", "Trincomalee", "Batticaloa", "Kurunegala", "Dambulla", "Kandy", "Nuwara Eliya", "Badulla", "Ella", "Ratnapura", "Galle", "Matara", "Hambantota", "Kataragama"];
+  let mapPick = "Kandy";
+  // label positions for towns that sit close together
+  const LABEL = { "Nuwara Eliya": [-9, 4, "end"], Badulla: [9, -2, "start"], Ella: [9, 10, "start"], Kandy: [9, 2, "start"], Dambulla: [9, 4, "start"], Kataragama: [-9, 4, "end"] };
+  const smooth = (pts) => { let d = `M${pts[0]}`; for (let i = 0; i < pts.length; i++) { const p0 = pts[(i - 1 + pts.length) % pts.length], p1 = pts[i], p2 = pts[(i + 1) % pts.length], p3 = pts[(i + 2) % pts.length]; d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`; } return d + "Z"; };
+  function arc(to) {
+    const [x1, y1] = P([CITIES.Colombo[1], CITIES.Colombo[0]]), [x2, y2] = P([CITIES[to][1], CITIES[to][0]]), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, k = .18;
+    return `M${x1},${y1} Q${mx - (y2 - y1) * k},${my + (x2 - x1) * k} ${x2},${y2}`;
+  }
+  function renderMap() {
+    const svg = $("#lkMap"), home = P([CITIES.Colombo[1], CITIES.Colombo[0]]);
+    svg.innerHTML = `<defs><pattern id="mapDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="map-dot"/></pattern></defs>
+      <path class="map-sea-ring" d="${smooth(COAST.map(P))}"/>
+      <path class="map-land" d="${smooth(COAST.map(P))}"/>
+      <path class="map-grain" d="${smooth(COAST.map(P))}"/>
+      ${MAP_TO.map((c) => `<path class="map-route" data-city="${c}" d="${arc(c)}" pathLength="1"/>`).join("")}
+      ${MAP_TO.map((c) => { const [x, y] = P([CITIES[c][1], CITIES[c][0]]), [dx, dy, an] = LABEL[c] || (x > 250 ? [-9, 4, "end"] : [9, 4, "start"]); return `<g class="map-town" data-city="${c}" tabindex="0" role="button" aria-label="${city(c)}"><circle class="map-hit" cx="${x}" cy="${y}" r="13"/><circle class="map-pin" cx="${x}" cy="${y}" r="4.5"/><text x="${x + dx}" y="${y + dy}" text-anchor="${an}">${city(c)}</text></g>`; }).join("")}
+      <g class="map-home"><circle cx="${home[0]}" cy="${home[1]}" r="14" class="map-pulse"/><circle cx="${home[0]}" cy="${home[1]}" r="7"/><text x="${home[0] - 12}" y="${home[1] + 5}" text-anchor="end">${city("Colombo")}</text></g>`;
+    $("#mapList").innerHTML = MAP_TO.map((c) => `<button type="button" data-city="${c}">${city(c)}</button>`).join("");
+    pickTown(mapPick, true);
+  }
+  function pickTown(c, quiet) {
+    mapPick = c;
+    $$("#lkMap [data-city], #mapList [data-city]").forEach((el) => el.classList.toggle("on", el.dataset.city === c));
+    const route = $(`#lkMap .map-route[data-city="${c}"]`); route.parentNode.appendChild(route);
+    const d = km("Colombo", c), buses = genBuses("Colombo", c, today()).length, mins = Math.round((d / TYPES.semi.speed) * 60 / 5) * 5;
+    $("#mapCard").innerHTML = `<div class="mc-top"><b>${city("Colombo")} - ${city(c)}</b><small>${province(c)}</small></div>
+      <div class="mc-facts"><span><small>km</small><b>${Math.round(d)}</b></span><span><small>${t("mapTime", { d: "" }).trim() || "~"}</small><b>${fmtDur(mins)}</b></span><span><small>${t("from")}</small><b>${lkr(minPrice("Colombo", c))}</b></span></div>
+      <div class="mc-foot"><span>${t("mapBuses", { n: buses })}</span><button type="button" class="btn btn-primary btn-sm" data-route="Colombo|${c}">${t("mapGo", { c: city(c) })}</button></div>`;
+    if (!quiet) $("#mapCard").classList.remove("flash"), void $("#mapCard").offsetWidth, $("#mapCard").classList.add("flash");
+  }
+  ["#lkMap", "#mapList"].forEach((sel) => {
+    const el = $(sel);
+    el.addEventListener("pointerover", (e) => { const g = e.target.closest("[data-city]"); if (g && g.dataset.city !== mapPick && e.pointerType === "mouse") pickTown(g.dataset.city); });
+    el.addEventListener("click", (e) => { const g = e.target.closest("[data-city]"); if (g) pickTown(g.dataset.city); });
+    el.addEventListener("keydown", (e) => { const g = e.target.closest("[data-city]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickTown(g.dataset.city); } });
+  });
+
+  /* ---------------- Today's departures from Colombo ---------------- */
+  const BOARD_TO = ["Kandy", "Galle", "Jaffna", "Badulla", "Trincomalee", "Matara", "Nuwara Eliya", "Kurunegala", "Anuradhapura"];
+  let boardList = [];
+  function renderBoard() {
+    const now = new Date(), cut = now.getHours() * 60 + now.getMinutes() + 30, day = today();
+    boardList = BOARD_TO.flatMap((to) => genBuses("Colombo", to, day).filter((b) => b.dep >= cut && seatsLeft(b) > 0).map((b) => ({ to, b })))
+      .sort((x, y) => x.b.dep - y.b.dep).slice(0, 7);
+    $("#departures").innerHTML = boardList.length ? boardList.map(({ to, b }, i) => `<button type="button" class="dep" data-dep="${i}">
+        <b class="dep-time">${fmtTime(b.dep)}</b>
+        <span class="dep-to"><b>${city(to)}</b><small>${b.op.name} · ${typeLabel(b.type)}</small></span>
+        <span class="dep-left ${seatsLeft(b) < 8 ? "low" : ""}">${t("boardSeats", { n: seatsLeft(b) })}</span>
+        <b class="dep-price">${lkr(b.price)}</b>
+        <span class="dep-go">${t("boardBook")}</span>
+      </button>`).join("")
+      : `<button type="button" class="dep dep-none" data-route="Colombo|Kandy">${t("boardNone")}</button>`;
+  }
+  $("#departures").addEventListener("click", (e) => {
+    const r = e.target.closest("[data-dep]"); if (!r) return;
+    const { to, b } = boardList[+r.dataset.dep];
+    search("Colombo", to, today());
+    const bus = S.buses.find((x) => x.id === b.id); if (!bus) return;
+    S.bus = bus; S.seats = []; S.board = 0; S.drop = 0; go("seats");
+  });
 
   /* ---------------- Opening animation ---------------- */
   (function () {

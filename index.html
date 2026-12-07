@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#0a3fd6">
+  <script>try { var t = JSON.parse(localStorage.getItem("aasana-theme") || "null"); document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}</script>
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <script>try { if (sessionStorage.getItem("aasana-intro") || localStorage.getItem("aasana-calm") === '"yes"') document.documentElement.classList.add("no-intro"); } catch (e) {}</script>
@@ -30,16 +31,18 @@
 <header class="site-header on-hero" id="header">
   <div class="container header-inner">
     <a href="#home" class="logo" data-go="home">
-      <img src="assets/img/aasana-logo.png" alt="Aasana.lk" width="207" height="40">
+      <img class="logo-light" src="assets/img/aasana-logo.png" alt="Aasana.lk" width="207" height="40">
+      <img class="logo-dark" src="assets/img/aasana-logo-white.png" alt="Aasana.lk" width="207" height="40">
     </a>
     <nav class="nav-links">
       <a href="#routes" data-scroll="routes" data-i18n="nav.routes">Popular Routes</a>
-      <a href="#how" data-scroll="how" data-i18n="nav.how">How it Works</a>
-      <a href="#why" data-scroll="why" data-i18n="nav.why">Why Aasana.lk</a>
+      <a href="#board" data-scroll="board" data-i18n="nav.board">Today's buses</a>
+      <a href="#why" data-scroll="why" data-i18n="nav.help">Help</a>
       <a href="#operators" data-scroll="operators" data-i18n="nav.ops">For Operators</a>
     </nav>
     <div class="header-actions">
       <span class="hotline"><svg class="icon"><use href="#i-phone"/></svg> 011 2 456 789</span>
+      <button class="theme-btn" id="themeBtn" type="button" data-i18n-label="theme.btn" aria-label="Switch light or dark mode"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg></button>
       <button class="lang-btn" id="langBtn" type="button" aria-label="Change language"><svg class="icon"><use href="#i-globe"/></svg><span id="langBtnText">සිංහල</span></button>
       <button class="btn btn-ghost btn-sm" id="manageBtn"><svg class="icon"><use href="#i-ticket"/></svg> <span data-i18n="hdr.booking">My Booking</span></button>
     </div>
@@ -50,29 +53,26 @@
 <main class="view active" id="view-home">
   <section class="hero">
     <div class="hero-photo" id="heroPhoto" aria-hidden="true"></div>
-    <div class="hero-sun" aria-hidden="true"></div>
-    <div class="mist" aria-hidden="true"></div><div class="mist b" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-copy">
-        <span class="hero-badge fade-up"><span class="dot"></span> <span data-i18n="hero.badge">Luxury A/C coaches · 1,200+ trips today</span></span>
-        <h1 class="fade-up d1" data-i18n-html="hero.h1">Ride in comfort through <em>paradise</em>.</h1>
-        <p class="lead fade-up d2" data-i18n="hero.lead">Pick your bus, see the view from your own seat and get your ticket by SMS in under a minute.</p>
+        <h1 data-i18n="hero.h1">Book your bus seat online</h1>
+        <p class="lead" data-i18n="hero.lead">Express and luxury buses across Sri Lanka. Choose your seat, pay online and show the SMS ticket when you board.</p>
+        <button type="button" class="lang-hint" id="langHint">සිංහලෙන් බලන්න →</button>
       </div>
-      <div class="hero-book">
-      <form class="search-card fade-up d3" id="searchForm" autocomplete="off" novalidate>
+      <form class="search-card" id="searchForm" autocomplete="off" novalidate>
         <div class="field" data-combo="from">
-          <label><svg class="icon"><use href="#i-pin"/></svg> <span data-i18n="search.from">From</span></label>
+          <label for="fromInput" data-i18n="search.from">From</label>
           <input id="fromInput" placeholder="Leaving from" data-i18n-ph="search.fromPh">
           <div class="suggest"></div>
         </div>
         <button type="button" class="swap-btn" id="swapBtn" aria-label="Swap cities"><svg class="icon"><use href="#i-swap"/></svg></button>
         <div class="field" data-combo="to">
-          <label><svg class="icon"><use href="#i-flag"/></svg> <span data-i18n="search.to">To</span></label>
+          <label for="toInput" data-i18n="search.to">To</label>
           <input id="toInput" placeholder="Going to" data-i18n-ph="search.toPh">
           <div class="suggest"></div>
         </div>
         <div class="field field-date">
-          <label><svg class="icon"><use href="#i-cal"/></svg> <span data-i18n="search.date">Travel date</span></label>
+          <label for="dateInput" data-i18n="search.date">Travel date</label>
           <input type="date" id="dateInput">
           <div class="date-chips">
             <button type="button" class="chip" data-day="0" data-i18n="chip.today">Today</button>
@@ -80,132 +80,111 @@
             <button type="button" class="chip" data-day="5" data-i18n="chip.weekend">Weekend</button>
           </div>
         </div>
-        <button class="btn btn-primary" type="submit"><svg class="icon"><use href="#i-search"/></svg> <span data-i18n="search.btn">Find Buses</span></button>
+        <button class="btn btn-primary" type="submit"><span data-i18n="search.btn">Find Buses</span></button>
       </form>
-
-      <div class="quick-routes fade-up d3">
+      <div class="quick-routes">
         <span data-i18n="search.trending">Trending:</span>
         <button type="button" data-route="Colombo|Kandy" class="rlabel"></button>
         <button type="button" data-route="Colombo|Jaffna" class="rlabel"></button>
         <button type="button" data-route="Colombo|Trincomalee" class="rlabel"></button>
         <button type="button" data-route="Colombo|Badulla" class="rlabel"></button>
       </div>
-      <button type="button" class="lang-hint fade-up d3" id="langHint">සිංහලෙන් බලන්න →</button>
-      </div>
     </div>
   </section>
 
-  <div class="container trust">
-    <div class="trust-grid">
-      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-seat"/></svg></div><div><b data-i18n="trust.1t">Choose your seat</b><small data-i18n="trust.1s">Live seat map for every bus</small></div></div>
-      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-msg"/></svg></div><div><b data-i18n="trust.2t">SMS e-ticket</b><small data-i18n="trust.2s">No printing needed</small></div></div>
-      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-shield"/></svg></div><div><b data-i18n="trust.3t">Secure payments</b><small data-i18n="trust.3s">Cards, eZ Cash, mCash</small></div></div>
-      <div class="trust-item"><div class="trust-ico"><svg class="icon"><use href="#i-heart"/></svg></div><div><b data-i18n="trust.4t">Ladies seat info</b><small data-i18n="trust.4s">See who's seated next to you</small></div></div>
+  <section class="section map-sec" id="explore">
+    <div class="container map-grid">
+      <div class="map-side">
+        <h2 data-i18n="map.h2">Where are you going today?</h2>
+        <p data-i18n="map.p">Every line starts in Colombo. Touch a town to see how long it takes, what it costs and how many buses leave today.</p>
+        <div class="map-card" id="mapCard" aria-live="polite"></div>
+        <div class="map-list" id="mapList"></div>
+      </div>
+      <div class="map-wrap"><svg class="lk-map" id="lkMap" viewBox="0 0 360 590" role="img" aria-label="Map of Sri Lanka with bus routes from Colombo"></svg></div>
     </div>
-  </div>
+  </section>
 
   <section class="section" id="routes">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="routes.eyebrow">Popular routes</span>
-          <h2 data-i18n="routes.h2">Where Sri Lanka is travelling</h2>
-        </div>
-        <p data-i18n="routes.p">Hand-picked daily routes with the most departures. Tap any route to see today's buses and available seats.</p>
+        <h2 data-i18n="routes.h2">Popular routes</h2>
+        <a href="#" class="more-link" data-route="Colombo|Kandy" data-i18n="routes.more">See all buses</a>
       </div>
       <div class="routes-grid" id="routesGrid"></div>
     </div>
   </section>
 
+  <section class="section board-sec" id="board">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="board.h2">Leaving Colombo soon</h2>
+          <p data-i18n="board.p">Today's next departures from Pettah and Maharagama. Tap a bus to pick your seat.</p>
+        </div>
+      </div>
+      <div class="board" id="departures"></div>
+    </div>
+  </section>
+
   <section class="section exp" id="seatview">
     <div class="container exp-grid">
-      <div>
-        <span class="eyebrow" data-i18n="exp.eyebrow">360° seat view</span>
-        <h2 data-i18n="exp.h2">See your seat before you book it</h2>
-        <p data-i18n="exp.p">Walk around the bus in 3D, step in through the door and look out of your own window.</p>
-        <div class="exp-tabs" id="expTabs">
-          <button type="button" class="on" aria-pressed="true"><i>1</i><span><b data-i18n="exp.1t">Walk around the bus</b><small data-i18n="exp.1s">Turn it and zoom in from any side</small></span></button>
-          <button type="button" aria-pressed="false"><i>2</i><span><b data-i18n="exp.2t">Lift the roof</b><small data-i18n="exp.2s">See every free and booked seat from above</small></span></button>
-          <button type="button" aria-pressed="false"><i>3</i><span><b data-i18n="exp.3t">Step inside</b><small data-i18n="exp.3s">Walk down the aisle to your own row</small></span></button>
-          <button type="button" aria-pressed="false"><i>4</i><span><b data-i18n="exp.4t">Sit down and look around</b><small data-i18n="exp.4s">The real view from your seat, all 360°</small></span></button>
-        </div>
-        <button type="button" class="btn btn-primary" data-route="Colombo|Kandy"><span data-i18n="exp.btn">Choose a bus and try it</span> <svg class="icon"><use href="#i-right"/></svg></button>
-      </div>
       <div class="exp-stage" id="expStage">
         <img class="on" src="assets/img/view-bus.jpg" alt="3D model of a luxury bus on the road" loading="lazy">
         <img src="assets/img/view-layout.jpg" alt="Seats seen from above with the roof removed" loading="lazy">
         <img src="assets/img/view-aisle.jpg" alt="Inside the bus, looking down the aisle" loading="lazy">
         <img src="assets/img/view-seat.jpg" alt="View from a window seat" loading="lazy">
-        <span><svg class="icon"><use href="#i-360"/></svg> 360°</span>
+      </div>
+      <div>
+        <h2 data-i18n="exp.h2">See your seat before you book it</h2>
+        <p data-i18n="exp.p">Walk around the bus in 3D, step in through the door and look out of your own window.</p>
+        <ol class="exp-tabs" id="expTabs">
+          <li><button type="button" class="on" aria-pressed="true"><b data-i18n="exp.1t">Walk around the bus</b><small data-i18n="exp.1s">Turn it and zoom in from any side</small></button></li>
+          <li><button type="button" aria-pressed="false"><b data-i18n="exp.2t">Lift the roof</b><small data-i18n="exp.2s">See every free and booked seat from above</small></button></li>
+          <li><button type="button" aria-pressed="false"><b data-i18n="exp.3t">Step inside</b><small data-i18n="exp.3s">Walk down the aisle to your own row</small></button></li>
+          <li><button type="button" aria-pressed="false"><b data-i18n="exp.4t">Sit down and look around</b><small data-i18n="exp.4s">The real view from your seat, all 360°</small></button></li>
+        </ol>
+        <button type="button" class="btn btn-primary" data-route="Colombo|Kandy"><span data-i18n="exp.btn">Choose a bus and try it</span></button>
       </div>
     </div>
   </section>
 
   <section class="section how" id="how">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="how.eyebrow">How it works</span>
-          <h2 data-i18n="how.h2">Booked in four easy steps</h2>
-        </div>
-        <p data-i18n="how.p">Most travellers finish a booking in under 60 seconds. Here's how.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-search"/></svg></div><h4 data-i18n="how.1t">Search your route</h4><p data-i18n="how.1p">Enter where you're going and when. We show every bus with live prices.</p></div>
-        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-seat"/></svg></div><h4 data-i18n="how.2t">Pick your seat</h4><p data-i18n="how.2p">Window or aisle, front or back - choose on a real seat map.</p></div>
-        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-card"/></svg></div><h4 data-i18n="how.3t">Pay securely</h4><p data-i18n="how.3p">Use your card or mobile wallet. Payment is protected end to end.</p></div>
-        <div class="step"><div class="step-ico"><svg class="icon"><use href="#i-ticket"/></svg></div><h4 data-i18n="how.4t">Board with SMS</h4><p data-i18n="how.4p">Show the SMS or QR code to the conductor and take your seat.</p></div>
-      </div>
+      <h2 data-i18n="how.h2">How booking works</h2>
+      <ol class="steps">
+        <li class="step"><h4 data-i18n="how.1t">Search your route</h4><p data-i18n="how.1p">Enter where you're going and when. We show every bus with live prices.</p></li>
+        <li class="step"><h4 data-i18n="how.2t">Pick your seat</h4><p data-i18n="how.2p">Window or aisle, front or back - choose on a real seat map.</p></li>
+        <li class="step"><h4 data-i18n="how.3t">Pay securely</h4><p data-i18n="how.3p">Use your card or mobile wallet. Payment is protected end to end.</p></li>
+        <li class="step"><h4 data-i18n="how.4t">Board with SMS</h4><p data-i18n="how.4p">Show the SMS or QR code to the conductor and take your seat.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="section" id="why">
-    <div class="container split">
-      <div class="split-media">
-        <img src="assets/img/ella-bridge.jpg" alt="Train crossing the Nine Arch Bridge in Ella, Sri Lanka" loading="lazy">
-        <div class="float-card a"><div class="float-ico"><svg class="icon"><use href="#i-check"/></svg></div><div><b data-i18n="why.fa">Seat 14 confirmed</b><small data-i18n="why.fas">Colombo → Kandy · 6:30 AM</small></div></div>
-        <div class="float-card b"><div class="float-ico" style="background:var(--accent-50);color:var(--accent)"><svg class="icon"><use href="#i-star"/></svg></div><div><b>4.8 / 5</b><small data-i18n="why.fbs">from 38,000+ travellers</small></div></div>
-      </div>
-      <div>
-        <span class="eyebrow" data-i18n="why.eyebrow">Why Aasana.lk</span>
-        <h2 class="why-h2" data-i18n="why.h2">Travel the island without the queue</h2>
-        <div class="features">
-          <div class="feature"><div class="trust-ico"><svg class="icon"><use href="#i-bus"/></svg></div><div><h4 data-i18n="why.1t">Every type of bus</h4><p data-i18n="why.1p">Normal, semi-luxury, A/C luxury and super luxury coaches from trusted operators.</p></div></div>
-          <div class="feature"><div class="trust-ico" style="background:var(--accent-50);color:var(--accent)"><svg class="icon"><use href="#i-refund"/></svg></div><div><h4 data-i18n="why.2t">Easy cancellation</h4><p data-i18n="why.2p">Cancel up to 6 hours before departure and get your refund in 3 working days.</p></div></div>
-          <div class="feature"><div class="trust-ico" style="background:#eef0ff;color:#5865f2"><svg class="icon"><use href="#i-clock"/></svg></div><div><h4 data-i18n="why.3t">Night &amp; early buses</h4><p data-i18n="why.3p">Overnight coaches to Jaffna, Trinco and Batticaloa, with boarding points you choose.</p></div></div>
-          <div class="feature"><div class="trust-ico" style="background:var(--ladies-50);color:var(--ladies)"><svg class="icon"><use href="#i-phone"/></svg></div><div><h4 data-i18n="why.4t">24/7 local support</h4><p data-i18n="why.4p">Real people who speak Sinhala, Tamil and English, ready on call and WhatsApp.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0" id="operators">
+  <section class="section" id="operators">
     <div class="container">
       <div class="banner">
-        <img src="assets/img/coast-sunset.jpg" alt="Palm trees against an orange sunset on the Sri Lankan coast" loading="lazy">
-        <span class="eyebrow" style="color:#ffb15c" data-i18n="ops.eyebrow">For bus owners</span>
-        <h2 data-i18n="ops.h2">Fill every seat, every trip.</h2>
-        <p data-i18n="ops.p">List your buses on Aasana.lk and sell seats online 24/7. Manage trips, conductors and daily collections from one simple dashboard.</p>
-        <div class="banner-actions">
-          <button class="btn btn-primary" data-toast="Thanks! Our partner team will call you within 1 working day." data-i18n-toast="toast.partner"><span data-i18n="ops.btn1">Become a Partner</span></button>
-          <button class="btn btn-ghost" data-toast="Operator dashboard is not part of this demo." data-i18n-toast="toast.dash"><span data-i18n="ops.btn2">See Operator Dashboard</span></button>
+        <div>
+          <h2 data-i18n="ops.h2">Fill every seat, every trip.</h2>
+          <p data-i18n="ops.p">List your buses on Aasana.lk and sell seats online 24/7. Manage trips, conductors and daily collections from one simple dashboard.</p>
+          <div class="banner-actions">
+            <button class="btn btn-white" data-toast="Thanks! Our partner team will call you within 1 working day." data-i18n-toast="toast.partner"><span data-i18n="ops.btn1">Become a Partner</span></button>
+            <button class="btn btn-ghost" data-toast="Operator dashboard is not part of this demo." data-i18n-toast="toast.dash"><span data-i18n="ops.btn2">See Operator Dashboard</span></button>
+          </div>
         </div>
+        <img src="assets/img/coast-sunset.jpg" alt="Palm trees against a sunset on the Sri Lankan coast" loading="lazy">
       </div>
     </div>
   </section>
 
-  <section class="section reviews-sec">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="rev.eyebrow">Traveller stories</span>
-          <h2 data-i18n="rev.h2">Loved by daily commuters</h2>
-        </div>
-      </div>
-      <div class="reviews">
-        <div class="review"><div class="stars">★★★★★</div><p data-i18n="rev.1">"Booked a window seat to Badulla for my mother in two minutes. The SMS ticket worked perfectly with the conductor."</p><div class="reviewer"><div class="avatar">KP</div><div><b data-i18n="rev.1n">Kasun P.</b><small data-i18n="rev.1c">Maharagama</small></div></div></div>
-        <div class="review"><div class="stars">★★★★★</div><p data-i18n="rev.2">"Seeing the ladies seats on the map is such a good idea. I always pick a seat next to another woman on night buses."</p><div class="reviewer"><div class="avatar" style="background:var(--ladies)">TN</div><div><b data-i18n="rev.2n">Tharushi N.</b><small data-i18n="rev.2c">Kandy</small></div></div></div>
-        <div class="review"><div class="stars">★★★★☆</div><p data-i18n="rev.3">"I travel Colombo to Jaffna every month. No more calling three numbers to find a seat - everything is in one place."</p><div class="reviewer"><div class="avatar" style="background:var(--accent)">AR</div><div><b data-i18n="rev.3n">Arun R.</b><small data-i18n="rev.3c">Jaffna</small></div></div></div>
+  <section class="section faq-sec" id="why">
+    <div class="container faq-grid">
+      <h2 data-i18n="faq.h2">Questions people ask</h2>
+      <div class="faq">
+        <details><summary data-i18n="faq.1q">Do I need to print my ticket?</summary><p data-i18n="faq.1a">No. You get an SMS with your booking number and seats. Show it to the conductor when you board.</p></details>
+        <details><summary data-i18n="faq.2q">Can I cancel a booking?</summary><p data-i18n="faq.2a">Yes, up to 6 hours before the bus leaves. The money goes back to the card or wallet you paid with within 3 working days.</p></details>
+        <details><summary data-i18n="faq.3q">What do the pink seats mean?</summary><p data-i18n="faq.3a">They are already booked by women. If you are travelling alone at night you can choose a seat next to one.</p></details>
+        <details><summary data-i18n="faq.4q">How do I pay?</summary><p data-i18n="faq.4a">Visa or Mastercard, eZ Cash, mCash, Genie or online banking from the main local banks.</p></details>
+        <details><summary data-i18n="faq.5q">The bus is late or did not come. Who do I call?</summary><p data-i18n="faq.5a">Call 011 2 456 789 at any time. We speak Sinhala, Tamil and English.</p></details>
       </div>
     </div>
   </section>
@@ -233,10 +212,10 @@
         <div class="filter-group">
           <h4 data-i18n="f.time">Departure time</h4>
           <div class="time-grid" id="timeFilters">
-            <button class="time-btn" data-slot="0"><span>🌅</span><b data-i18n="f.early">Early</b><small>00 - 06</small></button>
-            <button class="time-btn" data-slot="1"><span>☀️</span><b data-i18n="f.morning">Morning</b><small>06 - 12</small></button>
-            <button class="time-btn" data-slot="2"><span>🌤️</span><b data-i18n="f.afternoon">Afternoon</b><small>12 - 18</small></button>
-            <button class="time-btn" data-slot="3"><span>🌙</span><b data-i18n="f.night">Night</b><small>18 - 24</small></button>
+            <button class="time-btn" data-slot="0"><b data-i18n="f.early">Early</b><small>00 - 06</small></button>
+            <button class="time-btn" data-slot="1"><b data-i18n="f.morning">Morning</b><small>06 - 12</small></button>
+            <button class="time-btn" data-slot="2"><b data-i18n="f.afternoon">Afternoon</b><small>12 - 18</small></button>
+            <button class="time-btn" data-slot="3"><b data-i18n="f.night">Night</b><small>18 - 24</small></button>
           </div>
         </div>
         <div class="filter-group">
@@ -410,7 +389,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#home" class="logo" data-go="home"><img src="assets/img/aasana-logo-white.png" alt="Aasana.lk" width="207" height="40"></a>
+        <a href="#home" class="logo footer-logo" data-go="home"><img src="assets/img/aasana-logo-white.png" alt="Aasana.lk" width="207" height="40"></a>
         <p style="margin:1rem 0 0;max-width:300px;font-size:.92rem" data-i18n="ft.tag">Sri Lanka's friendliest way to book long distance bus seats. Island-wide routes, one simple app.</p>
         <div class="pay-logos"><span>VISA</span><span>Mastercard</span><span>eZ Cash</span><span>mCash</span><span>LankaQR</span></div>
       </div>
@@ -510,6 +489,8 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-360" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><path d="M12 2.5c2.5 2.5 4 5.8 4 9.5s-1.5 7-4 9.5c-2.5-2.5-4-5.8-4-9.5s1.5-7 4-9.5z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/></symbol>

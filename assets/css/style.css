@@ -50,8 +50,8 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 .btn:active { transform: scale(.97); }
-.btn-primary { background: var(--brand); color: #fff; }
-.btn-primary:hover { background: var(--brand-600); }
+.btn-primary { background: linear-gradient(135deg, #12c3ff, #0a49e0 70%); color: #fff; box-shadow: 0 10px 24px -10px rgba(10, 73, 224, .85); }
+.btn-primary:hover { background: linear-gradient(135deg, #00b2f2, #0836bd 70%); }
 .btn-primary:disabled { background: #b4c8ef; box-shadow: none; cursor: not-allowed; }
 .btn-brand { background: var(--brand); color: #fff; }
 .btn-brand:hover { background: var(--brand-600); }
@@ -242,7 +242,7 @@ button { cursor: pointer; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* Booking top bar */
-.journey-bar { background: var(--brand-700); color: #fff; padding: 28px 0 70px; }
+.journey-bar { background: linear-gradient(120deg, #041a5e, var(--brand) 60%, #0a8fe6); color: #fff; padding: 28px 0 70px; }
 .journey-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .journey-route { display: flex; align-items: center; gap: .8rem; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -.02em; }
 .journey-meta { opacity: .85; font-size: .95rem; margin-top: .2rem; }
@@ -488,7 +488,7 @@ button { cursor: pointer; }
 
 @media print {
   .site-header, .site-footer, .ticket-actions, .success-head, .mobile-bar, .journey-bar, .sms-note { display: none !important; }
-  body { background: var(--card); }
+  body { background: #fff; }
   .booking-wrap { margin: 0; }
   .ticket { box-shadow: none; border: 1px solid #ccc; }
 }
@@ -644,9 +644,9 @@ body.v3-open { overflow: hidden; }
 .site-header.on-hero .lang-btn { background: #fff; border-color: var(--line); color: var(--ink); }
 .nav-links a:hover { color: var(--brand); }
 .site-footer { background: #041537; }
-.stepper div.now { background: var(--brand); }
-.seat.sel { background: var(--brand); border-color: var(--brand); }
-.legend i.sel { background: var(--brand); }
+.stepper div.now { background: linear-gradient(135deg, #12c3ff, #0a49e0 70%); }
+.seat.sel { background: linear-gradient(160deg, #19b8ff, #0a49e0); border-color: #0a49e0; }
+.legend i.sel { background: linear-gradient(160deg, #19b8ff, #0a49e0); }
 @media (max-width: 640px) { .logo img { height: 32px; } }
 @media (max-width: 380px) { .logo img { height: 27px; } }
 .nav-links a, .header-actions > * { white-space: nowrap; }
@@ -674,18 +674,6 @@ body.v3-open { overflow: hidden; }
 body.intro-on { overflow: hidden; }
 body.intro-on .site-header .logo img { opacity: 0; }
 
-
-/* ---------- Plainer surfaces ---------- */
-:root { --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 2px rgba(15, 29, 43, .06), 0 2px 8px rgba(15, 29, 43, .05); --shadow-lg: 0 12px 32px -12px rgba(15, 29, 43, .28); }
-.btn { border-radius: 8px; }
-.btn-sm { border-radius: 7px; }
-.btn-primary, .btn-primary:disabled { box-shadow: none; }
-.stepper, .sort-tabs, .day-nav { border-radius: 10px; }
-.stepper div, .sort-tabs button, .day-nav button { border-radius: 7px; }
-.lang-btn { border-radius: 8px; }
-.chip { border-radius: 6px; }
-.time-btn { padding: .6rem .4rem; }
-.journey-bar { padding: 24px 0 62px; }
 
 /* ---------- Dark mode ---------- */
 html[data-theme="dark"] {
@@ -720,3 +708,7 @@ html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator { 
 html[data-theme="dark"] .theme-btn .i-sun, html:not([data-theme="dark"]) .theme-btn .i-moon { display: none; }
 @media (max-width: 380px) { .theme-btn { width: 34px; height: 34px; } }
 html[data-theme="dark"] .sort-tabs button.on { color: #0b1120; }
+html[data-theme="dark"] .suggest button:hover, html[data-theme="dark"] .suggest button.hl { color: #fff; }
+.theme-btn { border-radius: 999px; }
+.site-header.on-hero .theme-btn { background: #fff; border-color: var(--line); color: var(--ink); }
+html[data-theme="dark"] .site-header.on-hero .theme-btn { background: var(--card); color: var(--ink); }

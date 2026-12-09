@@ -712,3 +712,27 @@ html[data-theme="dark"] .suggest button:hover, html[data-theme="dark"] .suggest 
 .theme-btn { border-radius: 999px; }
 .site-header.on-hero .theme-btn { background: #fff; border-color: var(--line); color: var(--ink); }
 html[data-theme="dark"] .site-header.on-hero .theme-btn { background: var(--card); color: var(--ink); }
+
+/* city list opening upwards */
+.suggest.up { top: auto; bottom: calc(100% + 8px); }
+.suggest { overflow-x: hidden; width: max(100%, 320px); max-width: calc(100vw - 32px); }
+.suggest button { min-width: 0; }
+.suggest .en-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Who sits in the seat ---------- */
+.gender-card { width: min(380px, 100%); text-align: center; }
+.g-seat { display: inline-grid; place-items: center; min-width: 46px; height: 46px; padding: 0 .5rem; border-radius: 10px 10px 7px 7px; background: var(--brand); color: #fff; font-weight: 800; font-size: 1.05rem; margin-bottom: .8rem; }
+.gender-card h3 { margin: 0; font-size: 1.25rem; }
+.gender-card p { color: var(--muted); font-size: .88rem; margin: .45rem 0 1.3rem; }
+.g-pick { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.g-btn { display: grid; justify-items: center; gap: .45rem; padding: 1.1rem .5rem; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font-size: 1rem; transition: border-color .2s, background .2s, color .2s; }
+.g-btn .icon { width: 30px; height: 30px; color: var(--brand); }
+.g-btn.g-f .icon { color: var(--ladies); }
+.g-btn:hover, .g-btn:focus-visible, .g-btn.on { border-color: var(--brand); background: var(--brand-50); outline: none; }
+.g-btn.g-f:hover, .g-btn.g-f:focus-visible, .g-btn.g-f.on { border-color: var(--ladies); background: var(--ladies-50); }
+.seat.sel.sel-f { background: var(--ladies); border-color: var(--ladies); color: #fff; }
+.pax-note { margin: 0 0 1rem; padding: .7rem .9rem; border-radius: 10px; background: var(--brand-50); color: var(--brand-700); font-size: .86rem; font-weight: 600; }
+.pax-opt { border-style: dashed; }
+html[data-theme="dark"] .pax-note { color: var(--ink-2); }
+html[data-theme="dark"] .seg label:has(input:checked) { background: var(--brand-50); color: #fff; }
+html[data-theme="dark"] .seg input:checked + span { color: #fff; }

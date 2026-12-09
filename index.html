@@ -482,6 +482,19 @@
     <small class="v3-note" data-i18n="v3.note">3D model for guidance. The actual bus may look slightly different.</small>
   </div>
 </div>
+<div class="overlay" id="genderModal" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="overlay-card gender-card">
+    <button class="modal-close" type="button" data-gclose aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="g-seat" id="gSeat"></span>
+    <h3 id="gTitle"></h3>
+    <p id="gSub"></p>
+    <div class="g-pick">
+      <button type="button" class="g-btn" data-g="m"><svg class="icon"><use href="#i-male"/></svg><b id="gMale"></b></button>
+      <button type="button" class="g-btn g-f" data-g="f"><svg class="icon"><use href="#i-female"/></svg><b id="gFemale"></b></button>
+    </div>
+  </div>
+</div>
+
 <div class="motion-ask" id="motionAsk" hidden><span></span><button type="button" class="btn btn-primary btn-sm" id="motionOn"></button><button type="button" class="motion-x" id="motionNo" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></div>
 <div class="toast" id="toast"></div>
 
@@ -513,6 +526,8 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-360" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.5"/><path d="M12 2.5c2.5 2.5 4 5.8 4 9.5s-1.5 7-4 9.5c-2.5-2.5-4-5.8-4-9.5s1.5-7 4-9.5z"/></symbol>
+  <symbol id="i-male" viewBox="0 0 24 24"><circle cx="10" cy="14" r="6"/><path d="M14.5 9.5 20 4M15 4h5v5"/></symbol>
+  <symbol id="i-female" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7M8.5 18.5h7"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>

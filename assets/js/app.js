@@ -311,6 +311,17 @@
       $$(".suggest.open").forEach((x) => x !== box && x.classList.remove("open"));
       box.classList.add("open");
       field.classList.add("is-open");
+      place();
+    };
+    /* the hero cuts off anything below it, so open the list upwards when there is no room under the field */
+    const place = () => {
+      box.classList.remove("up"); box.style.maxHeight = "";
+      const hero = field.closest(".hero"); if (!hero) return;
+      const f = field.getBoundingClientRect(), h = hero.getBoundingClientRect(), head = ($(".site-header") || hero).getBoundingClientRect().bottom;
+      const want = Math.min(300, box.scrollHeight), below = h.bottom - f.bottom - 16, above = f.top - Math.max(h.top, head) - 16;
+      if (below >= want) return;
+      if (above > below) { box.classList.add("up"); box.style.maxHeight = Math.min(300, above) + "px"; }
+      else box.style.maxHeight = Math.max(140, below) + "px";
     };
     const shut = () => { box.classList.remove("open"); field.classList.remove("is-open"); };
     input.addEventListener("focus", () => { input.select(); list(); });
@@ -475,16 +486,43 @@
     const bk = S.bus.booked[n];
     const sel = S.seats.includes(n);
     const title = bk ? t(bk === "f" ? "seatLady" : "seatBooked", { n }) : t("seatN", { n });
-    return `<button class="seat ${sel ? "sel" : ""} ${bk === "f" ? "ladies" : ""}" data-seat="${n}" ${bk ? "disabled" : ""} title="${title}" aria-label="${title}" aria-pressed="${sel}">${n}</button>`;
+    return `<button class="seat ${sel ? "sel" : ""} ${sel && genderOf(n) === "f" ? "sel-f" : ""} ${bk === "f" ? "ladies" : ""}" data-seat="${n}" ${bk ? "disabled" : ""} title="${title}" aria-label="${title}" aria-pressed="${sel}">${n}</button>`;
   }
   $("#deck").addEventListener("click", (e) => {
     const b = e.target.closest("[data-seat]"); if (!b || b.disabled) return;
     const n = +b.dataset.seat, i = S.seats.indexOf(n);
-    if (i >= 0) S.seats.splice(i, 1);
-    else { if (S.seats.length >= MAX_SEATS) return toast(t("maxSeats", { n: MAX_SEATS })); S.seats.push(n); }
-    b.classList.toggle("sel", i < 0); b.setAttribute("aria-pressed", i < 0);
-    updateSeatSummary();
+    if (i >= 0) { S.seats.splice(i, 1); b.classList.remove("sel", "sel-f"); b.setAttribute("aria-pressed", false); return updateSeatSummary(); }
+    if (S.seats.length >= MAX_SEATS) return toast(t("maxSeats", { n: MAX_SEATS }));
+    askGender(n, b);
   });
+
+  /* ---------------- Who sits in the seat ---------------- */
+  const GENDER = {};
+  const genderOf = (n) => (S.bus ? GENDER[`${S.bus.id}|${n}`] : undefined);
+  const setGender = (n, g) => { if (S.bus) GENDER[`${S.bus.id}|${n}`] = g; };
+  const gModal = $("#genderModal"); let gAsk = null;
+  function askGender(n, btn) {
+    gAsk = { n, btn };
+    $("#gSeat").textContent = n; $("#gTitle").textContent = t("gAsk", { n }); $("#gSub").textContent = t("gWhy");
+    $("#gMale").textContent = t("male"); $("#gFemale").textContent = t("female");
+    $$(".g-btn", gModal).forEach((x) => x.classList.toggle("on", x.dataset.g === genderOf(n)));
+    gModal.classList.add("open");
+    $(`.g-btn[data-g="${genderOf(n) || "m"}"]`, gModal).focus();
+  }
+  const closeGender = () => { gModal.classList.remove("open"); if (gAsk) gAsk.btn.focus(); gAsk = null; };
+  gModal.addEventListener("click", (e) => {
+    const g = e.target.closest("[data-g]");
+    if (g && gAsk) {
+      const { n, btn } = gAsk;
+      setGender(n, g.dataset.g);
+      if (!S.seats.includes(n)) S.seats.push(n);
+      btn.classList.add("sel"); btn.classList.toggle("sel-f", g.dataset.g === "f"); btn.setAttribute("aria-pressed", true);
+      updateSeatSummary();
+      return closeGender();
+    }
+    if (e.target === gModal || e.target.closest("[data-gclose]")) closeGender();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && gModal.classList.contains("open")) closeGender(); });
   $("#boardSel").addEventListener("change", (e) => (S.board = +e.target.value));
   $("#dropSel").addEventListener("change", (e) => (S.drop = +e.target.value));
 
@@ -587,12 +625,12 @@
     if ($("#paxList").children.length) readPax();
     const sorted = S.seats.slice().sort((a, b) => a - b);
     const prev = {}; S.pax.forEach((p) => (prev[p.seat] = p));
-    $("#paxList").innerHTML = sorted.map((s, i) => {
-      const p = prev[s] || { name: "", gender: "m" };
-      return `<div class="pax-card" data-seat="${s}">
-        <h4>${t("passengerN", { n: i + 1 })} <i>${t("seatTag", { n: s })}</i></h4>
+    $("#paxList").innerHTML = (sorted.length > 1 ? `<p class="pax-note">${t("paxOptNote")}</p>` : "") + sorted.map((s, i) => {
+      const p = { name: "", ...prev[s] }; p.gender = genderOf(s) || p.gender || "m";
+      return `<div class="pax-card ${i ? "pax-opt" : ""}" data-seat="${s}">
+        <h4>${i ? t("passengerN", { n: i + 1 }) : t("mainPax")} <i>${t("seatTag", { n: s })}</i></h4>
         <div class="form-grid">
-          <div class="input"><label>${t("fullName")}</label><input name="name" value="${esc(p.name)}" placeholder="${t("namePh")}"><span class="msg">${t("nameErr")}</span></div>
+          <div class="input"><label>${i ? t("nameOpt") : t("fullName")}</label><input name="name" value="${esc(p.name)}" placeholder="${t("namePh")}"><span class="msg">${t("nameErr")}</span></div>
           <div class="input"><label>${t("gender")}</label>
             <div class="seg">
               <label><input type="radio" name="g${s}" value="m" ${p.gender !== "f" ? "checked" : ""}><span>${t("male")}</span></label>
@@ -605,15 +643,18 @@
     if (S.contact.mobile && !$("#mobile").value) { $("#mobile").value = S.contact.mobile; $("#email").value = S.contact.email || ""; $("#nic").value = S.contact.nic || ""; }
   }
   $("#mobile").addEventListener("input", (e) => (e.target.value = e.target.value.replace(/\D/g, "")));
+  $("#paxList").addEventListener("change", (e) => { const c = e.target.closest(".pax-card"); if (c && e.target.type === "radio") setGender(+c.dataset.seat, e.target.value); });
   $("#detailsForm").addEventListener("input", (e) => { const f = e.target.closest(".input"); if (f) f.classList.remove("err"); });
   $("#detailsForm").addEventListener("submit", (e) => {
     e.preventDefault();
     let ok = true, first = null;
     const flag = (el, bad) => { el.classList.toggle("err", bad); if (bad) { ok = false; first = first || $("input", el); } };
-    const pax = $$(".pax-card").map((c) => {
+    const pax = $$(".pax-card").map((c, i) => {
       const name = $('input[name="name"]', c).value.trim();
-      flag($('input[name="name"]', c).closest(".input"), name.length < 2);
-      return { seat: +c.dataset.seat, name, gender: $("input[type=radio]:checked", c).value };
+      // only the first passenger needs a name, the rest are optional
+      flag($('input[name="name"]', c).closest(".input"), i === 0 && name.length < 2);
+      const gender = $("input[type=radio]:checked", c).value; setGender(+c.dataset.seat, gender);
+      return { seat: +c.dataset.seat, name, gender };
     });
     let mob = $("#mobile").value.replace(/\D/g, ""); if (mob.startsWith("0")) mob = mob.slice(1);
     flag($("#f-mobile"), !/^7\d{8}$/.test(mob));

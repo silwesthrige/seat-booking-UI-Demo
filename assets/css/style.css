@@ -736,3 +736,7 @@ html[data-theme="dark"] .site-header.on-hero .theme-btn { background: var(--card
 html[data-theme="dark"] .pax-note { color: var(--ink-2); }
 html[data-theme="dark"] .seg label:has(input:checked) { background: var(--brand-50); color: #fff; }
 html[data-theme="dark"] .seg input:checked + span { color: #fff; }
+
+/* finished steps go back when tapped */
+.stepper [data-step-go] { cursor: pointer; transition: background .2s; }
+.stepper [data-step-go]:hover, .stepper [data-step-go]:focus-visible { background: var(--brand-50); outline: none; }

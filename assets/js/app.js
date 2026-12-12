@@ -257,15 +257,20 @@
 
   /* ---------------- Stepper ---------------- */
   function renderSteppers() {
-    const names = t("steps");
+    const names = t("steps"), STEP_VIEWS = ["results", "seats", "details", "pay"];
     $$(".stepper").forEach((el) => {
       const cur = +el.dataset.step;
       el.innerHTML = names.map((s, i) => {
         const n = i + 1, cls = n < cur ? "done" : n === cur ? "now" : "";
-        return `<div class="${cls}"><i>${n < cur ? icon("i-check") : n}</i><span>${s}</span></div>`;
+        // finished steps can be tapped to go back to them
+        const back = n < cur ? ` role="link" tabindex="0" data-step-go="${STEP_VIEWS[i]}" title="${esc(s)}" aria-label="${esc(s)}"` : "";
+        return `<div class="${cls}"${back}><i>${n < cur ? icon("i-check") : n}</i><span>${s}</span></div>`;
       }).join("");
     });
   }
+
+  document.addEventListener("click", (e) => { const s = e.target.closest("[data-step-go]"); if (s) go(s.dataset.stepGo); });
+  document.addEventListener("keydown", (e) => { const s = e.target.closest && e.target.closest("[data-step-go]"); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(s.dataset.stepGo); } });
 
   /* ---------------- Home ---------------- */
   function minPrice(from, to) { return Math.max(350, Math.round((km(from, to) * TYPES.semi.rate) / 10) * 10); }
